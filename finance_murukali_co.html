@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Murukali Finance</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --b:#0B82E6;--b2:#0969C7;--bg:#060A10;--s1:#0D1117;--s2:#161B22;--s3:#1E2530;--s4:#252D38;
+  --text:#E6EDF3;--t2:#8B949E;--t3:#484F58;--t4:#30363D;
+  --green:#3FB950;--gbg:rgba(63,185,80,.1);--gline:rgba(63,185,80,.25);
+  --red:#F85149;--rbg:rgba(248,81,73,.1);--rline:rgba(248,81,73,.25);
+  --gold:#D29922;--gbg2:rgba(210,153,34,.1);--gline2:rgba(210,153,34,.25);
+  --purple:#BC8CFF;--pbg:rgba(188,140,255,.1);--pline:rgba(188,140,255,.25);
+  --cyan:#39D0D8;--cbg:rgba(57,208,216,.1);--cline:rgba(57,208,216,.25);
+  --line:rgba(48,54,61,.8);--line2:#21262D;
+  --fh:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--fm:'Courier New',Courier,monospace;
+  --r4:4px;--r6:6px;--r8:8px;--r12:12px;--r16:16px;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--fh);font-size:14px;line-height:1.5;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--s1);}
+::-webkit-scrollbar-thumb{background:var(--s4);border-radius:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade{animation:fadeUp .25s cubic-bezier(.16,1,.3,1) both;}
+.fade2{animation:fadeUp .25s .06s cubic-bezier(.16,1,.3,1) both;}
+.fade3{animation:fadeUp .25s .12s cubic-bezier(.16,1,.3,1) both;}
+input,textarea,select{background:var(--s2);border:1px solid var(--line2);color:var(--text);font-family:var(--fh);font-size:13px;border-radius:var(--r6);padding:8px 11px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%;}
+input:focus,textarea:focus,select:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(11,130,230,.14);}
+input[type=number]{font-family:var(--fm);}
+select option{background:var(--s2);}
+.btn{font-family:var(--fh);font-size:12.5px;font-weight:500;border-radius:var(--r6);cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--t2);padding:7px 14px;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;}
+.btn:hover{background:var(--s3);color:var(--text);border-color:rgba(11,130,230,.3);}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn-primary{background:var(--b);border-color:var(--b2);color:#fff;font-weight:600;}
+.btn-primary:hover{background:var(--b2);color:#fff;}
+.btn-green{background:var(--gbg);border-color:var(--gline);color:var(--green);}
+.btn-red{background:var(--rbg);border-color:var(--rline);color:var(--red);}
+.btn-cyan{background:var(--cbg);border-color:var(--cline);color:var(--cyan);}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:var(--r4);}
+.btn-xs{padding:3px 7px;font-size:11px;border-radius:4px;}
+.nav-item{font-size:12.5px;font-weight:500;padding:6px 14px;border-radius:var(--r6);cursor:pointer;border:1px solid transparent;background:transparent;color:var(--t2);transition:all .15s;display:inline-flex;align-items:center;gap:6px;}
+.nav-item:hover{color:var(--text);background:var(--s2);}
+.nav-item.active{background:var(--b);color:#fff;font-weight:600;}
+.card{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);overflow:hidden;}
+.card-head{background:var(--s2);border-bottom:1px solid var(--line2);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.stat{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r8);padding:13px 15px;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat.green::before{background:var(--green);}
+.stat.red::before{background:var(--red);}
+.stat.blue::before{background:var(--b);}
+.stat.gold::before{background:var(--gold);}
+.stat.cyan::before{background:var(--cyan);}
+.stat-lbl{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin-bottom:4px;}
+.stat-val{font-size:18px;font-weight:800;line-height:1;letter-spacing:-.02em;font-family:var(--fm);}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:7px 10px;text-align:left;border-bottom:1px solid var(--line2);background:var(--s2);white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid rgba(33,38,45,.8);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(11,130,230,.02);}
+.tbl-wrap{overflow-x:auto;}
+.lbl{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);}
+.div{height:1px;background:var(--line2);margin:10px 0;}
+.flex{display:flex;}.fc{flex-direction:column;}.fw{flex-wrap:wrap;}.ai{align-items:center;}.jb{justify-content:space-between;}.jc{justify-content:center;}
+.g4{gap:4px;}.g6{gap:6px;}.g8{gap:8px;}.g10{gap:10px;}.g12{gap:12px;}.g14{gap:14px;}
+.f1{flex:1;}.w100{width:100%;}.hidden{display:none!important;}.tc{text-align:center;}.tr{text-align:right;}
+.mb6{margin-bottom:6px;}.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}.mb16{margin-bottom:16px;}.mb20{margin-bottom:20px;}
+.mt4{margin-top:4px;}.mt8{margin-top:8px;}.mt12{margin-top:12px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.g4g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.num-in{color:var(--green);font-weight:600;font-family:var(--fm);}
+.num-out{color:var(--red);font-weight:600;font-family:var(--fm);}
+.num-bal{color:#58A6FF;font-weight:700;font-family:var(--fm);}
+.num-gold{color:var(--gold);font-weight:600;font-family:var(--fm);}
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9000;}
+.spin{width:32px;height:32px;border:2.5px solid var(--line2);border-top-color:var(--b);border-radius:50%;animation:spin .6s linear infinite;}
+#login-wrap{position:fixed;inset:0;background:rgba(6,10,16,.95);display:flex;align-items:center;justify-content:center;z-index:8000;backdrop-filter:blur(10px);}
+.login-box{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r16);padding:36px 30px;width:100%;max-width:370px;}
+.login-err{background:var(--rbg);border:1px solid var(--rline);color:var(--red);font-size:12px;padding:8px 12px;border-radius:var(--r6);margin-bottom:12px;}
+#confirm-wrap{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:9500;backdrop-filter:blur(4px);}
+.confirm-box{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);padding:22px;max-width:310px;width:90%;}
+#toast{position:fixed;top:16px;right:16px;z-index:9999;color:#fff;padding:9px 18px;border-radius:var(--r8);font-size:12.5px;font-weight:500;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+.hdr{border-bottom:1px solid var(--line2);background:rgba(6,10,16,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:500;}
+.hdr-in{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;min-height:52px;gap:12px;flex-wrap:wrap;}
+.logo{width:28px;height:28px;border-radius:var(--r6);background:linear-gradient(135deg,#0B82E6,#0552A0);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.badge-adm{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(11,130,230,.12);color:#58A6FF;border:1px solid rgba(11,130,230,.2);font-weight:600;}
+.badge-pub{font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--gbg);color:var(--green);border:1px solid var(--gline);font-weight:600;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:flex-start;justify-content:center;z-index:7000;backdrop-filter:blur(4px);padding:40px 20px;overflow-y:auto;}
+.modal{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r16);padding:22px;width:100%;max-width:540px;}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.xl-section{background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);overflow:hidden;margin-bottom:14px;}
+.xl-head{background:var(--s2);border-bottom:1px solid var(--line2);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.xl-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.xl-table th{background:var(--s3);font-size:9px;}
+.xl-table .tot td{background:var(--s2);font-weight:700;border-top:1px solid var(--line2);}
+.day-nav{display:flex;gap:4px;overflow-x:auto;padding:4px 0;}
+.day-chip{font-size:11px;font-weight:600;padding:5px 8px;border-radius:var(--r6);border:1px solid var(--line2);background:transparent;color:var(--t2);cursor:pointer;transition:all .15s;white-space:nowrap;text-align:center;min-width:38px;}
+.day-chip:hover{border-color:rgba(11,130,230,.3);color:var(--text);}
+.day-chip.has-data{border-color:rgba(63,185,80,.35);color:var(--green);}
+.day-chip.active{background:var(--b);border-color:var(--b2);color:#fff;}
+.sum-box{background:var(--s2);border:1px solid var(--line2);border-radius:var(--r8);padding:10px 14px;}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(33,38,45,.6);}
+.sum-row:last-child{border-bottom:none;}
+/* OB table like excel */
+.ob-table{width:100%;border-collapse:collapse;font-size:12px;}
+.ob-table th{background:var(--s3);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:7px 12px;text-align:center;border:1px solid var(--line2);}
+.ob-table td{padding:8px 12px;border:1px solid var(--line2);text-align:center;vertical-align:middle;}
+.ob-table .row-label{text-align:left;font-weight:600;color:var(--t2);}
+.ob-val{font-size:15px;font-weight:800;font-family:var(--fm);}
+@media(max-width:700px){.g2,.g3,.g4g{grid-template-columns:1fr;}}
+
+/* ═══ RESPONSIVE / MOBILE ═══ */
+@media(max-width:760px){
+  html,body{font-size:13px;}
+  .hdr-in{padding:8px 12px;gap:8px;}
+  .hdr-in>.flex.ai.g10{width:100%;justify-content:space-between;}
+  #nav-btns{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:4px;justify-content:flex-start;}
+  #nav-btns::-webkit-scrollbar{height:3px;}
+  .nav-item{flex:0 0 auto;padding:7px 11px;font-size:12px;}
+  .hdr-in>.flex.ai.g8{order:2;}
+  div[style*="max-width:1280px"]{padding-left:12px!important;padding-right:12px!important;}
+  div[style*="padding:22px 20px 80px"]{padding:14px 12px 70px!important;}
+
+  /* view header rows: stack title and controls, let controls wrap + scroll */
+  .flex.ai.jb.mb16.fw,.flex.ai.jb.mb12.fw{flex-direction:column;align-items:stretch!important;gap:10px;}
+  .flex.ai.jb.mb16.fw>div:first-child,.flex.ai.jb.mb12.fw>div:first-child{text-align:left;}
+  #view-daily .flex.g6.fw,#view-weekly .flex.g8.fw,#view-monthly .flex.g8.fw,#view-balance .flex.g8.fw{
+    display:flex;flex-wrap:wrap;gap:6px;width:100%;
+  }
+  #view-daily .flex.g6.fw select,#view-weekly .flex.g8.fw select,#view-monthly .flex.g8.fw select,#view-balance .flex.g8.fw select{
+    flex:1 1 90px;width:auto!important;min-width:80px;
+  }
+  #view-daily .flex.g6.fw .btn,#view-weekly .flex.g8.fw .btn,#view-monthly .flex.g8.fw .btn,#view-balance .flex.g8.fw .btn{
+    flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:11.5px;
+  }
+
+  /* grids collapse to single/double column */
+  .g2{grid-template-columns:1fr;gap:10px;}
+  .g3{grid-template-columns:1fr 1fr;gap:8px;}
+  .g4g{grid-template-columns:1fr 1fr;gap:8px;}
+
+  /* stat cards smaller padding */
+  .stat{padding:10px 11px;}
+  .stat-val{font-size:15px;}
+  .sum-box{padding:8px 10px;}
+
+  /* tables: allow horizontal scroll, shrink font */
+  table{font-size:11px;}
+  th,td{padding:6px 7px;}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tbl-wrap table{min-width:640px;}
+
+  /* OB table can also scroll */
+  .ob-table{font-size:11px;}
+  .ob-table th,.ob-table td{padding:6px 7px;}
+
+  /* modals full-width with safe padding */
+  .modal-bg{padding:14px 10px;align-items:center;}
+  .modal{padding:16px;max-width:100%;border-radius:var(--r12);}
+  .modal .g2,.modal .g3{grid-template-columns:1fr;gap:10px;}
+  .modal [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important;}
+
+  /* login box fits viewport */
+  .login-box{padding:26px 18px;max-width:340px;}
+
+  /* daily sheet inline date-header summary bar */
+  #daily-body .flex.ai.jb.mb12{flex-wrap:wrap;gap:8px;}
+  #daily-body .flex.ai.jb.mb12 .flex.g12{flex-wrap:wrap;gap:6px 10px;font-size:11px;}
+  .day-chip{min-width:42px;padding:6px 9px;}
+  .day-nav{gap:5px;}
+
+  /* buttons: bigger tap targets generally */
+  .btn{padding:8px 12px;}
+  .btn-sm{padding:7px 11px;}
+  .btn-xs{padding:5px 8px;font-size:11px;}
+
+  /* footer breathing room */
+  footer{padding:16px 14px 22px;font-size:10.5px;}
+}
+
+@media(max-width:420px){
+  .g3,.g4g{grid-template-columns:1fr;}
+  .stat-val{font-size:14px;}
+  th,td{padding:5px 6px;font-size:10.5px;}
+  .modal [style*="grid-template-columns:repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="loading"><div class="tc">
+  <img src="data:image/png;base64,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" alt="Murukali" style="width:170px;height:auto;margin:0 auto 10px;display:block;"/>
+  <div style="font-size:9.5px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">Murukali Ltd · RWF</div>
+  <div class="spin" style="margin:16px auto 0;"></div>
+</div></div>
+
+<div id="login-wrap" class="hidden"><div class="login-box fade">
+  <div class="tc mb16">
+    <img src="data:image/png;base64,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" alt="Murukali" style="width:190px;height:auto;margin:0 auto 8px;display:block;"/>
+    <div style="font-size:9.5px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">Murukali Ltd · RWF</div>
+  </div>
+
+  <!-- SIGN IN PANEL -->
+  <div id="login-panel">
+    <div id="login-err" class="login-err hidden"></div>
+    <div class="flex fc g10">
+      <div><div class="lbl mb6">Email</div><input type="email" id="li-email" placeholder="admin@murukali.com"/></div>
+      <div><div class="lbl mb6">Password</div><input type="password" id="li-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <button class="btn btn-primary w100" id="li-btn" onclick="doLogin()" style="padding:10px;justify-content:center;">Sign In</button>
+    </div>
+    <div class="div"></div>
+    <div class="tc"><a href="#" onclick="startPublic();return false;" style="font-size:12px;color:#58A6FF;text-decoration:none;">👁 View reports without logging in</a></div>
+  </div>
+</div></div>
+
+<div id="confirm-wrap" class="hidden"><div class="confirm-box fade">
+  <div style="font-size:14px;font-weight:700;margin-bottom:6px;" id="confirm-title">Confirm</div>
+  <div style="font-size:12px;color:var(--t2);margin-bottom:14px;" id="confirm-msg"></div>
+  <div class="flex g8 jb"><button class="btn f1 jc" onclick="confirmResolve(false)">Cancel</button><button class="btn btn-red f1 jc" onclick="confirmResolve(true)">Delete</button></div>
+</div></div>
+<div id="toast" class="hidden"></div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Fund Movement Modal -->
+<div id="fund-modal" class="modal-bg hidden">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head"><div style="font-size:14px;font-weight:700;" id="fund-modal-title">Add Fund Movement</div><button class="btn btn-sm" onclick="closeModal('fund-modal')">✕</button></div>
+    <div style="font-size:11.5px;color:var(--t2);margin-bottom:12px;">Record internal transfers (e.g. Fix to MoMo) or any extra money in/out not tied to a client sale.</div>
+    <div class="flex fc g10">
+      <div><div class="lbl mb6">Description</div><input id="fund-desc" placeholder="e.g. Fix to MoMo"/></div>
+      <div><div class="lbl mb6">Date</div><input type="date" id="fund-date"/></div>
+      <div>
+        <div class="lbl mb8">From (money source decreasing)</div>
+        <select id="fund-from">
+          <option value="">— None —</option>
+          <option value="momo">MoMo</option>
+          <option value="cash">Cash</option>
+          <option value="fix">Fix Momo</option>
+          <option value="cred">Credit/DPO</option>
+        </select>
+      </div>
+      <div>
+        <div class="lbl mb8">To (money source increasing)</div>
+        <select id="fund-to">
+          <option value="">— None —</option>
+          <option value="momo">MoMo</option>
+          <option value="cash">Cash</option>
+          <option value="fix">Fix Momo</option>
+          <option value="cred">Credit/DPO</option>
+        </select>
+      </div>
+      <div><div class="lbl mb6">Amount (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="fund-amount" placeholder="0" style="font-size:16px;font-weight:700;color:var(--gold);"/></div>
+      <input type="hidden" id="fund-edit-id"/>
+      <button class="btn btn-primary w100" id="fund-save-btn" onclick="saveFund()" style="justify-content:center;padding:9px;">Save Fund Movement</button>
+    </div>
+  </div>
+</div>
+
+<!-- Opening Balance Modal -->
+<div id="ob-modal" class="modal-bg hidden">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <div style="font-size:14px;font-weight:700;" id="ob-title">Set Opening Balance</div>
+      <button class="btn btn-sm" onclick="closeModal('ob-modal')">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:14px;" id="ob-date-label">Starting amounts for today</div>
+    <div class="flex fc g12">
+      <div style="background:var(--s2);border:1px solid var(--pline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--purple);">🟣 MoMo / Capital (Momo IN) — RWF</div>
+        <input type="text" inputmode="decimal" class="money-in" id="ob-momo" placeholder="0" style="font-size:16px;font-weight:700;color:var(--purple);"/>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--gline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--green);">🟢 Cash / Capital (Cash IN) — RWF</div>
+        <input type="text" inputmode="decimal" class="money-in" id="ob-cash" placeholder="0" style="font-size:16px;font-weight:700;color:var(--green);"/>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--cline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--cyan);">🔵 Fix Momo — RWF</div>
+        <input type="text" inputmode="decimal" class="money-in" id="ob-fix" placeholder="0" style="font-size:16px;font-weight:700;color:var(--cyan);"/>
+      </div>
+      <div style="background:var(--s2);border:1px solid rgba(88,166,255,.25);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:#58A6FF;">💳 Credit / DPO — RWF</div>
+        <input type="text" inputmode="decimal" class="money-in" id="ob-cred" placeholder="0" style="font-size:16px;font-weight:700;color:#58A6FF;"/>
+      </div>
+      <input type="hidden" id="ob-edit-id"/>
+      <button class="btn btn-primary w100" onclick="saveOB()" id="ob-save-btn" style="justify-content:center;padding:10px;font-size:13px;">💾 Save Opening Balance</button>
+    </div>
+  </div>
+</div>
+
+<!-- Liquidity Check Modal -->
+<div id="liq-modal" class="modal-bg hidden">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <div style="font-size:14px;font-weight:700;" id="liq-title">Liquidity Check</div>
+      <button class="btn btn-sm" onclick="closeModal('liq-modal')">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:14px;" id="liq-date-label">Money physically on hand today</div>
+    <div class="flex fc g12">
+      <div style="background:var(--s2);border:1px solid var(--pline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--purple);">🟣 MoMo Code — actual liquidity (RWF)</div>
+        <input type="text" inputmode="decimal" class="money-in" id="liq-momo" placeholder="0" style="font-size:16px;font-weight:700;color:var(--purple);"/>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--gline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--green);">🟢 Cash — actual liquidity (RWF)</div>
+        <input type="text" inputmode="decimal" class="money-in" id="liq-cash" placeholder="0" style="font-size:16px;font-weight:700;color:var(--green);"/>
+      </div>
+      <div style="background:var(--s2);border:1px solid var(--cline);border-radius:var(--r8);padding:12px;">
+        <div class="lbl mb6" style="color:var(--cyan);">🔵 Fix Momo — actual liquidity (RWF)</div>
+        <input type="text" inputmode="decimal" class="money-in" id="liq-fix" placeholder="0" style="font-size:16px;font-weight:700;color:var(--cyan);"/>
+      </div>
+      <div style="font-size:10.5px;color:var(--t3);">Fees/Charge will be calculated as <b>Balance − Liquidity</b> for each account so you can see if the system total matches what you physically have.</div>
+      <input type="hidden" id="liq-edit-id"/>
+      <button class="btn btn-primary w100" onclick="saveLiq()" id="liq-save-btn" style="justify-content:center;padding:10px;font-size:13px;">💾 Save Liquidity Check</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transaction Modal -->
+<div id="tx-modal" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><div style="font-size:14px;font-weight:700;" id="tx-modal-title">Add Transaction</div><button class="btn btn-sm" onclick="closeModal('tx-modal')">✕</button></div>
+    <div class="flex fc g10">
+      <div class="g3">
+        <div><div class="lbl mb6">C.ID</div><input id="tx-cid" placeholder="B24440"/></div>
+        <div style="grid-column:span 2"><div class="lbl mb6">Client Name</div><input id="tx-name" placeholder="Client name"/></div>
+      </div>
+      <div><div class="lbl mb6">Date</div><input type="date" id="tx-date"/></div>
+      <div id="tx-out-fields">
+        <div class="lbl mb8" style="color:var(--red);">OUT — fill any combination of fields used for this order</div>
+        <div class="g2">
+          <div><div class="lbl mb6">MoMo OUT (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-momo-out" placeholder="0"/></div>
+          <div><div class="lbl mb6">Cred/DPO OUT (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-cred-out" placeholder="0"/></div>
+          <div><div class="lbl mb6">Fix Momo OUT (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-fix-out" placeholder="0"/></div>
+          <div><div class="lbl mb6">Cash OUT (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-cash-out" placeholder="0"/></div>
+        </div>
+      </div>
+      <div id="tx-in-fields">
+        <div class="lbl mb8" style="color:var(--green);">IN — fill any combination of fields used for this order</div>
+        <div class="g2">
+          <div><div class="lbl mb6">MoMo/Capital IN (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-momo-in" placeholder="0"/></div>
+          <div><div class="lbl mb6">Credit/DPO IN (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-cred-in" placeholder="0"/></div>
+          <div><div class="lbl mb6">Fix Momo IN (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-fix-in" placeholder="0"/></div>
+          <div><div class="lbl mb6">Cash IN (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-cashin" placeholder="0"/></div>
+        </div>
+      </div>
+      <div><div class="lbl mb6">Notes</div><input id="tx-notes" placeholder="Optional notes"/></div>
+
+      <div style="border-top:1px solid var(--line2);margin-top:4px;padding-top:10px;">
+        <div class="lbl mb8" style="color:var(--gold);">📦 Products in this order</div>
+        <div id="tx-products-list" class="flex fc g8"></div>
+        <button class="btn btn-sm" type="button" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
+      </div>
+
+      <div style="border-top:1px solid var(--line2);margin-top:4px;padding-top:10px;">
+        <div class="lbl mb8" style="color:#58A6FF;">🏍️ Delivery</div>
+        <div class="g2">
+          <div><div class="lbl mb6">Rider Name</div><input id="tx-rider-name" placeholder="e.g. Eric"/></div>
+          <div><div class="lbl mb6">Rider Pay (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="tx-rider-pay" placeholder="0"/></div>
+        </div>
+      </div>
+
+      <input type="hidden" id="tx-edit-id"/>
+      <button class="btn btn-primary w100" id="tx-save-btn" onclick="saveTx()" style="justify-content:center;padding:9px;">Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+<!-- Expense Modal -->
+<div id="exp-modal" class="modal-bg hidden">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head"><div style="font-size:14px;font-weight:700;" id="exp-modal-title">Add Expense</div><button class="btn btn-sm" onclick="closeModal('exp-modal')">✕</button></div>
+    <div class="flex fc g10">
+      <div><div class="lbl mb6">Description</div><input id="exp-desc" placeholder="e.g. Lunch"/></div>
+      <div class="g2">
+        <div><div class="lbl mb6">Category</div><select id="exp-cat"><option>Food</option><option>Transport</option><option>Office Equipment</option><option>Airtime</option><option>Internet</option><option>Salary</option><option>Rent</option><option>Other</option></select></div>
+        <div><div class="lbl mb6">Date</div><input type="date" id="exp-date"/></div>
+      </div>
+      <div><div class="lbl mb6">Amount (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="exp-amount" placeholder="0" style="font-size:16px;font-weight:700;color:var(--red);"/></div>
+      <div>
+        <div class="lbl mb8">Paid With</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;" id="exp-pay-btns">
+          <button type="button" class="exp-pay-btn active" data-val="momo_out" onclick="selectExpPay(this)" style="padding:8px 4px;border-radius:var(--r6);border:1px solid var(--pline);background:var(--pbg);color:var(--purple);font-size:11px;font-weight:700;cursor:pointer;">MoMo</button>
+          <button type="button" class="exp-pay-btn" data-val="cash_out" onclick="selectExpPay(this)" style="padding:8px 4px;border-radius:var(--r6);border:1px solid var(--line2);background:transparent;color:var(--t2);font-size:11px;font-weight:700;cursor:pointer;">Cash</button>
+          <button type="button" class="exp-pay-btn" data-val="fix_out" onclick="selectExpPay(this)" style="padding:8px 4px;border-radius:var(--r6);border:1px solid var(--line2);background:transparent;color:var(--t2);font-size:11px;font-weight:700;cursor:pointer;">Fix Momo</button>
+          <button type="button" class="exp-pay-btn" data-val="cred_out" onclick="selectExpPay(this)" style="padding:8px 4px;border-radius:var(--r6);border:1px solid var(--line2);background:transparent;color:var(--t2);font-size:11px;font-weight:700;cursor:pointer;">Cred/DPO</button>
+        </div>
+        <input type="hidden" id="exp-pay-method" value="momo_out"/>
+      </div>
+      <input type="hidden" id="exp-edit-id"/>
+      <button class="btn btn-primary w100" id="exp-save-btn" onclick="saveExp()" style="justify-content:center;padding:9px;">Save Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Modal -->
+<div id="stock-modal" class="modal-bg hidden">
+  <div class="modal">
+    <div class="modal-head"><div style="font-size:14px;font-weight:700;" id="stock-modal-title">Add Stock In</div><button class="btn btn-sm" onclick="closeModal('stock-modal')">✕</button></div>
+    <div class="flex fc g10">
+      <div class="g2">
+        <div><div class="lbl mb6">Item Name</div><input id="st-item" placeholder="Item name"/></div>
+        <div><div class="lbl mb6">Date</div><input type="date" id="st-date"/></div>
+      </div>
+      <div class="g3">
+        <div><div class="lbl mb6">Qty</div><input type="number" id="st-qty" placeholder="0"/></div>
+        <div><div class="lbl mb6">Cost/Unit (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="st-cost" placeholder="0"/></div>
+        <div><div class="lbl mb6">Payment</div><select id="st-pay"><option value="cash">Cash</option><option value="momo">MoMo</option><option value="credit">Credit</option><option value="fix">Fix Momo</option></select></div>
+      </div>
+      <div class="g3">
+        <div><div class="lbl mb6">No. Sold</div><input type="number" id="st-sold" placeholder="0"/></div>
+        <div><div class="lbl mb6">Remaining</div><input type="number" id="st-rem" placeholder="0"/></div>
+        <div><div class="lbl mb6">Sell Cost/Unit (RWF)</div><input type="text" inputmode="decimal" class="money-in" id="st-sellcost" placeholder="0"/></div>
+      </div>
+      <input type="hidden" id="st-edit-id"/>
+      <button class="btn btn-primary w100" id="stock-save-btn" onclick="saveStock()" style="justify-content:center;padding:9px;">Save Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="flex ai g10">
+        <img src="data:image/png;base64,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" alt="Murukali" style="height:30px;width:auto;display:block;"/>
+        <div style="font-size:8px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;">Murukali Ltd · RWF</div>
+      </div>
+      <div class="flex g4 fw f1" id="nav-btns">
+        <button class="nav-item active" onclick="showView('dashboard')">📊 Dashboard</button>
+        <button class="nav-item" onclick="showView('daily')">📋 Daily Sheet</button>
+        <button class="nav-item" onclick="showView('weekly')">📅 Weekly</button>
+        <button class="nav-item" onclick="showView('monthly')">📆 Monthly Recap</button>
+        <button class="nav-item" onclick="showView('balance')">🧾 Balance Sheet</button>
+      </div>
+      <div class="flex ai g8">
+        <span id="role-badge"></span>
+        <button class="btn btn-sm admin-only hidden" onclick="doLogout()">Sign Out</button>
+        <button class="btn btn-sm hidden" id="login-btn-hdr" onclick="showLogin()" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:1280px;margin:0 auto;padding:22px 20px 80px;">
+
+    <!-- DASHBOARD -->
+    <div id="view-dashboard">
+      <div class="flex ai jb mb16 fw g10 fade">
+        <div><div style="font-size:18px;font-weight:800;" id="dash-title">Dashboard</div><div style="font-size:11px;color:var(--t2);margin-top:1px;" id="dash-sub"></div></div>
+        <div class="flex g8 fw">
+          <select id="dash-year" onchange="renderDashboard()" style="width:88px;"></select>
+          <select id="dash-month" onchange="renderDashboard()" style="width:118px;"></select>
+          <button class="btn btn-sm" onclick="refreshAll()">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="dash-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:16px;" class="fade2"></div>
+      <div class="g2 mb16 fade3"><div id="dash-in-card" class="card"></div><div id="dash-out-card" class="card"></div></div>
+      <div id="dash-balance" class="fade3"></div>
+    </div>
+
+    <!-- DAILY SHEET -->
+    <div id="view-daily" class="hidden">
+      <div class="flex ai jb mb12 fw g10 fade">
+        <div style="font-size:18px;font-weight:800;">Daily Sheet</div>
+        <div class="flex g6 fw">
+          <select id="daily-year" onchange="buildDayNav()" style="width:88px;"></select>
+          <select id="daily-month" onchange="buildDayNav()" style="width:118px;"></select>
+          <button class="btn btn-sm admin-only hidden" onclick="openOBModal()" style="background:var(--cbg);border-color:var(--cline);color:var(--cyan);">💰 Opening Balance</button>
+          <button class="btn btn-sm admin-only hidden" onclick="openLiqModal()" style="background:rgba(210,153,34,.1);border-color:rgba(210,153,34,.25);color:var(--gold);">💧 Liquidity Check</button>
+          <button class="btn btn-sm admin-only hidden" onclick="openFundModal()" style="background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.25);color:#C084FC;">🔁 Fund Movement</button>
+          <button class="btn btn-sm admin-only hidden" onclick="openTxModal()">+ Transaction</button>
+          <button class="btn btn-sm admin-only hidden" onclick="openExpModal()" style="color:var(--red);border-color:var(--rline);">+ Expense</button>
+          <button class="btn btn-sm admin-only hidden" onclick="openStockModal()" style="color:var(--gold);border-color:var(--gline2);">+ Stock</button>
+          <button class="btn btn-sm" onclick="printDailySheet()" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">🖨 Print</button>
+          <button class="btn btn-sm btn-green" onclick="exportDailyPDF()">📄 PDF</button>
+        </div>
+      </div>
+      <div id="day-nav-wrap" class="mb12 fade2"></div>
+      <div id="daily-body" class="fade3"></div>
+    </div>
+
+    <!-- WEEKLY -->
+    <div id="view-weekly" class="hidden">
+      <div class="flex ai jb mb16 fw g10 fade">
+        <div style="font-size:18px;font-weight:800;">Weekly Report</div>
+        <div class="flex g8 fw">
+          <select id="wk-year" onchange="renderWeekly()" style="width:88px;"></select>
+          <select id="wk-month" onchange="renderWeekly()" style="width:118px;"></select>
+          <button class="btn btn-sm" onclick="printWeekly()" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">🖨 Print</button>
+          <button class="btn btn-sm btn-green" onclick="exportWeeklyPDF()">📄 PDF</button>
+        </div>
+      </div>
+      <div id="weekly-body" class="fade2"></div>
+    </div>
+
+    <!-- MONTHLY -->
+    <div id="view-monthly" class="hidden">
+      <div class="flex ai jb mb16 fw g10 fade">
+        <div style="font-size:18px;font-weight:800;">Monthly Recap</div>
+        <div class="flex g8 fw">
+          <select id="mo-year" onchange="renderMonthly()" style="width:88px;"></select>
+          <select id="mo-month" onchange="renderMonthly()" style="width:118px;"></select>
+          <button class="btn btn-sm" onclick="printMonthly()" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">🖨 Print</button>
+          <button class="btn btn-sm btn-green" onclick="exportPDF()">📄 PDF</button>
+        </div>
+      </div>
+      <div id="monthly-body" class="fade2"></div>
+    </div>
+
+    <!-- BALANCE SHEET -->
+    <div id="view-balance" class="hidden">
+      <div class="flex ai jb mb16 fw g10 fade">
+        <div><div style="font-size:18px;font-weight:800;">Balance Sheet</div><div style="font-size:11px;color:var(--t2);margin-top:1px;">Assets, liabilities &amp; performance as of selected period</div></div>
+        <div class="flex g8 fw">
+          <select id="bs-year" onchange="renderBalanceSheet()" style="width:88px;"></select>
+          <select id="bs-month" onchange="renderBalanceSheet()" style="width:118px;"></select>
+          <button class="btn btn-sm" onclick="printBalanceSheet()" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">🖨 Print</button>
+          <button class="btn btn-sm btn-green" onclick="exportBalanceSheetPDF()">📄 PDF</button>
+        </div>
+      </div>
+      <div id="balance-body" class="fade2"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="text-align:center;padding:18px 20px 26px;font-size:11px;color:var(--t3);border-top:1px solid var(--line2);">
+  Designed by <span style="color:#58A6FF;font-weight:700;">Isiking_12</span>
+</footer>
+
+<script>
+const API_URL = "https://murukali-backend.onrender.com";
+
+// Maps the old Supabase table names (used throughout the rest of the code)
+// to your new backend's route paths, so the rest of the app's logic
+// (renderDashboard, renderDailySheet, etc.) doesn't need to change at all.
+const TABLE_ROUTES = {
+  fin_transactions:      'finance/transactions',
+  fin_expenses:           'finance/expenses',
+  fin_stock:              'finance/stock',
+  fin_opening_balances:   'finance/opening-balances',
+  fin_fund_movements:     'finance/fund-movements',
+  fin_liquidity:          'finance/liquidity',
+  fin_order_products:     'finance/order-products',
+};
+
+let authToken='',isAdmin=false;
+let transactions=[],expenses=[],stockItems=[],openingBalances=[],fundMovements=[],liquidityChecks=[],orderProducts=[];
+let selDay=String(new Date().getDate()).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=n=>Math.round(n||0).toLocaleString();
+// Reads a money input's value, stripping the live thousand-separator
+// commas before parsing (the input itself is type="text" now, formatted
+// as you type — see the 'input' listener below).
+const numVal=id=>parseFloat(($(id).value||'').replace(/,/g,''))||0;
+// Formats a number for display inside a money input (commas, no currency
+// suffix — the suffix lives in the label, not the value, since browsers
+// would reject letters typed back into a real numeric value anyway).
+const fmtInput=n=>{
+  if(n===null||n===undefined||n==='')return'';
+  return Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+};
+const now=new Date();
+
+// Live comma-formatting as you type into any .money-in field.
+document.addEventListener('input',e=>{
+  if(!e.target.classList||!e.target.classList.contains('money-in'))return;
+  const el=e.target;
+  const raw=el.value.replace(/[^\d.]/g,'');
+  if(raw===''){el.value='';return;}
+  const parts=raw.split('.');
+  const intPart=parts[0].replace(/^0+(?=\d)/,'');
+  const grouped=intPart.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  el.value=parts.length>1?grouped+'.'+parts[1].slice(0,2):grouped;
+});
+
+/* ── BACKEND API (replaces Supabase) ── */
+async function sbGet(table){
+  try{
+    const route=TABLE_ROUTES[table]||table;
+    const r=await fetch(`${API_URL}/api/${route}`);
+    const d=await r.json();
+    if(!r.ok){console.error('GET error',table,d);return[];}
+    return Array.isArray(d)?d:[];
+  }catch(e){console.error('GET exception',table,e);return[];}
+}
+async function sbInsert(table,body){
+  try{
+    const route=TABLE_ROUTES[table]||table;
+    const r=await fetch(`${API_URL}/api/${route}`,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+authToken
+      },
+      body:JSON.stringify(body)
+    });
+    const d=await r.json();
+    if(!r.ok){console.error('INSERT error',table,r.status,d);return{data:null,ok:false};}
+    return{data:d,ok:true};
+  }catch(e){console.error('INSERT exception',table,e);return{data:null,ok:false};}
+}
+async function sbPatch(table,body,match){
+  try{
+    const route=TABLE_ROUTES[table]||table;
+    const id=match.id;
+    const r=await fetch(`${API_URL}/api/${route}/${id}`,{
+      method:'PATCH',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+authToken
+      },
+      body:JSON.stringify(body)
+    });
+    const d=await r.json();
+    if(!r.ok){console.error('PATCH error',table,r.status,d);return{data:null,ok:false};}
+    return{data:d,ok:true};
+  }catch(e){console.error('PATCH exception',table,e);return{data:null,ok:false};}
+}
+async function sbDelete(table,match){
+  try{
+    const route=TABLE_ROUTES[table]||table;
+    const id=match.id;
+    const r=await fetch(`${API_URL}/api/${route}/${id}`,{
+      method:'DELETE',
+      headers:{ 'Authorization':'Bearer '+authToken }
+    });
+    return r.ok;
+  }catch(e){console.error('DELETE exception',table,e);return false;}
+}
+async function sbAuth(email,password){
+  try{
+    const r=await fetch(`${API_URL}/api/auth/login`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password})
+    });
+    const d=await r.json();
+    if(!r.ok)return{error:true,error_description:d.error||'Login failed'};
+    return{access_token:d.token,email:d.email};
+  }catch(e){return{error:true,error_description:'Could not reach server. It may be waking up — try again in a few seconds.'};}
+}
+
+/* ── UTILS ── */
+let _tt;
+function toast(msg,ok=true){
+  const t=$('toast');t.textContent=msg;
+  t.style.background=ok?'#1a7f37':'#b91c1c';
+  t.classList.remove('hidden');
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.add('hidden'),2800);
+}
+let _cr;
+function confirm2(title,msg){return new Promise(r=>{_cr=r;$('confirm-title').textContent=title;$('confirm-msg').textContent=msg;$('confirm-wrap').classList.remove('hidden');});}
+function confirmResolve(v){$('confirm-wrap').classList.add('hidden');_cr?.(v);}
+function closeModal(id){$(id).classList.add('hidden');}
+function setToday(id){$(id).value=new Date().toISOString().split('T')[0];}
+function fillYM(yId,mId,y,m){
+  $(yId).innerHTML=[2025,2026,2027,2028,2029,2030].map(yr=>`<option value="${yr}"${yr===y?' selected':''}>${yr}</option>`).join('');
+  $(mId).innerHTML=MONTHS.map((mn,i)=>`<option value="${i}"${i===m?' selected':''}>${mn}</option>`).join('');
+}
+function daysInMonth(y,m){return new Date(y,m+1,0).getDate();}
+function dateKey(y,m,d){return`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function sumF(arr,f){return arr.reduce((s,r)=>s+(+r[f]||0),0);}
+
+/* ── LOAD DATA ── */
+async function loadAll(){
+  const[tx,ex,st,ob,fm,lq,op]=await Promise.all([
+    sbGet('fin_transactions'),
+    sbGet('fin_expenses'),
+    sbGet('fin_stock'),
+    sbGet('fin_opening_balances'),
+    sbGet('fin_fund_movements'),
+    sbGet('fin_liquidity'),
+    sbGet('fin_order_products'),
+  ]);
+  // Backend doesn't sort by date (only by id), so sort client-side
+  // to preserve the date-ordering the rest of the app expects.
+  const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'');
+  transactions=tx.sort(byDate);
+  expenses=ex.sort(byDate);
+  stockItems=st.sort(byDate);
+  openingBalances=ob.sort(byDate);
+  fundMovements=fm.sort(byDate);
+  liquidityChecks=lq.sort(byDate);
+  orderProducts=op;
+}
+async function refreshAll(){await loadAll();renderDashboard();toast('Refreshed ✓');}
+
+/* ── AUTH ── */
+async function doLogin(){
+  const e=$('li-email').value.trim(),p=$('li-pass').value;
+  const err=$('login-err'),btn=$('li-btn');
+  err.classList.add('hidden');btn.disabled=true;btn.textContent='Signing in… (server may take up to 50s to wake up)';
+  const data=await sbAuth(e,p);
+  btn.disabled=false;btn.textContent='Sign In';
+  if(data.error||!data.access_token){err.textContent=data.error_description||'Login failed';err.classList.remove('hidden');return;}
+  authToken=data.access_token;
+  sessionStorage.setItem('mf_t',authToken);
+  $('login-wrap').classList.add('hidden');
+  await bootApp(true);
+}
+async function doLogout(){
+  authToken='';sessionStorage.removeItem('mf_t');isAdmin=false;
+  document.querySelectorAll('.admin-only').forEach(el=>el.classList.add('hidden'));
+  $('login-btn-hdr').classList.remove('hidden');
+  $('role-badge').innerHTML=`<span class="badge-pub">View Only</span>`;
+  showView('dashboard');toast('Signed out');
+}
+function showLogin(){$('login-wrap').classList.remove('hidden');}
+function startPublic(){$('login-wrap').classList.add('hidden');bootApp(false);}
+
+// Wakes the free-tier backend if it's asleep, so the first real
+// request (e.g. login) doesn't time out. Safe to ignore failures.
+async function pingBackend(){
+  try{ await fetch(`${API_URL}/api/health`); }catch(e){}
+}
+
+async function bootApp(admin){
+  isAdmin=admin;
+  await loadAll();
+  $('loading').classList.add('hidden');$('login-wrap').classList.add('hidden');$('app').classList.remove('hidden');
+  if(isAdmin){
+    document.querySelectorAll('.admin-only').forEach(el=>el.classList.remove('hidden'));
+    $('login-btn-hdr').classList.add('hidden');
+    $('role-badge').innerHTML=`<span class="badge-adm">Admin</span>`;
+  }else{
+    $('login-btn-hdr').classList.remove('hidden');
+    $('role-badge').innerHTML=`<span class="badge-pub">View Only</span>`;
+  }
+  const y=now.getFullYear(),m=now.getMonth();
+  fillYM('dash-year','dash-month',y,m);
+  fillYM('daily-year','daily-month',y,m);
+  fillYM('wk-year','wk-month',y,m);
+  fillYM('mo-year','mo-month',y,m);
+  fillYM('bs-year','bs-month',y,m);
+  renderDashboard();buildDayNav();
+}
+
+(async()=>{
+  try{
+    pingBackend(); // wake the free-tier server in the background
+    const t=sessionStorage.getItem('mf_t');
+    if(t){authToken=t;await bootApp(true);}
+    else{$('loading').classList.add('hidden');$('login-wrap').classList.remove('hidden');}
+  }catch{$('loading').classList.add('hidden');$('login-wrap').classList.remove('hidden');}
+})();
+
+function showView(v){
+  ['dashboard','daily','weekly','monthly','balance'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+  document.querySelectorAll('#nav-btns .nav-item').forEach((b,i)=>b.classList.toggle('active',['dashboard','daily','weekly','monthly','balance'][i]===v));
+  if(v==='weekly')renderWeekly();
+  if(v==='monthly')renderMonthly();
+  if(v==='balance')renderBalanceSheet();
+  if(v==='daily'){buildDayNav();}
+}
+
+/* ── FILTER HELPERS ── */
+function txOfMonth(y,m){return transactions.filter(t=>{const d=new Date(t.date);return d.getFullYear()===y&&d.getMonth()===m;});}
+function expOfMonth(y,m){return expenses.filter(e=>{const d=new Date(e.date);return d.getFullYear()===y&&d.getMonth()===m;});}
+function stOfMonth(y,m){return stockItems.filter(s=>{const d=new Date(s.date);return d.getFullYear()===y&&d.getMonth()===m;});}
+function txOfDay(y,m,d){const k=dateKey(y,m,d);return transactions.filter(t=>t.date===k);}
+function expOfDay(y,m,d){const k=dateKey(y,m,d);return expenses.filter(e=>e.date===k);}
+function stOfDay(y,m,d){const k=dateKey(y,m,d);return stockItems.filter(s=>s.date===k);}
+function obOfDay(y,m,d){const k=dateKey(y,m,d);return openingBalances.find(o=>o.date===k)||null;}
+function liqOfDay(y,m,d){const k=dateKey(y,m,d);return liquidityChecks.find(l=>l.date===k)||null;}
+function fundOfDay(y,m,d){const k=dateKey(y,m,d);return fundMovements.filter(f=>f.date===k);}
+function fundOfMonth(y,m){return fundMovements.filter(f=>{const d=new Date(f.date);return d.getFullYear()===y&&d.getMonth()===m;});}
+
+/* ── DASHBOARD ── */
+function renderDashboard(){
+  const y=+$('dash-year').value,m=+$('dash-month').value;
+  const tx=txOfMonth(y,m),ex=expOfMonth(y,m),st=stOfMonth(y,m);
+  const momoIn=sumF(tx,'momo_in'),momoOut=sumF(tx,'momo_out');
+  const cashIn=sumF(tx,'cash_in'),cashOut=sumF(tx,'cash_out');
+  const fixIn=sumF(tx,'fix_in'),fixOut=sumF(tx,'fix_out');
+  const credIn=sumF(tx,'cred_in'),credOut=sumF(tx,'cred_out');
+  const totalIn=momoIn+cashIn+fixIn+credIn;
+  const totalExp=sumF(ex,'amount');
+  const totalOut=momoOut+cashOut+fixOut+credOut+totalExp;
+  const balance=totalIn-totalOut;
+  const margin=totalIn>0?((balance/totalIn)*100).toFixed(1):0;
+  $('dash-title').textContent=`${MONTHS[m]} ${y}`;
+  $('dash-sub').textContent=`${tx.length} transactions · ${ex.length} expenses · ${st.length} stock entries`;
+  $('dash-stats').innerHTML=[
+    {l:'Money IN',v:fmt(totalIn),c:'green',u:'RWF'},
+    {l:'Money OUT+Exp',v:fmt(totalOut),c:'red',u:'RWF'},
+    {l:'Closing Balance',v:fmt(balance),c:balance>=0?'blue':'red',u:'RWF'},
+    {l:'Profit Margin',v:`${margin}%`,c:+margin>=10?'green':'gold',u:''},
+    {l:'Total Expenses',v:fmt(totalExp),c:'red',u:'RWF'},
+  ].map(s=>`<div class="stat ${s.c}"><div class="stat-lbl">${s.l}</div><div class="stat-val">${s.v}<span style="font-size:9px;color:var(--t3);margin-left:2px;">${s.u}</span></div></div>`).join('');
+  $('dash-in-card').innerHTML=`<div class="card-head"><span style="font-size:12px;font-weight:700;color:var(--green);">💚 Money IN</span><span class="num-in">${fmt(totalIn)} RWF</span></div>
+    <table><thead><tr><th>Source</th><th class="tr">Amount (RWF)</th><th class="tr">%</th></tr></thead><tbody>
+    ${[['MoMo/Capital IN',momoIn],['Credit/DPO IN',credIn],['Fix Momo IN',fixIn],['Cash IN',cashIn]].map(([l,v])=>`<tr><td>${l}</td><td class="num-in tr">${fmt(v)}</td><td class="tr" style="color:var(--t2);">${totalIn>0?((v/totalIn)*100).toFixed(0):0}%</td></tr>`).join('')}
+    <tr style="background:var(--s2);font-weight:700;"><td>TOTAL IN</td><td class="num-in tr">${fmt(totalIn)}</td><td class="tr">100%</td></tr>
+    </tbody></table>`;
+  $('dash-out-card').innerHTML=`<div class="card-head"><span style="font-size:12px;font-weight:700;color:var(--red);">❤️ Money OUT + Expenses</span><span class="num-out">${fmt(totalOut)} RWF</span></div>
+    <table><thead><tr><th>Category</th><th class="tr">Amount (RWF)</th></tr></thead><tbody>
+    ${[['MoMo OUT',momoOut],['Cash OUT',cashOut],['Fix Momo OUT',fixOut],['Cred/DPO OUT',credOut],['Expenses',totalExp]].map(([l,v])=>`<tr><td>${l}</td><td class="num-out tr">${fmt(v)}</td></tr>`).join('')}
+    <tr style="background:var(--s2);font-weight:700;"><td>TOTAL OUT</td><td class="num-out tr">${fmt(totalOut)}</td></tr>
+    </tbody></table>`;
+  $('dash-balance').innerHTML=`<div style="background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);padding:16px 18px;">
+    <div class="g4g">
+      <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--purple);margin-bottom:8px;">MoMo Code</div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Balance</span><span style="font-family:var(--fm);font-weight:600;">${fmt(momoIn-momoOut)}</span></div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Liquidity</span><span style="font-family:var(--fm);font-weight:600;">${fmt(momoIn)}</span></div>
+      </div>
+      <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:8px;">CASH</div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Balance</span><span style="font-family:var(--fm);font-weight:600;">${fmt(cashIn-cashOut)}</span></div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Liquidity</span><span style="font-family:var(--fm);font-weight:600;">${fmt(cashIn)}</span></div>
+      </div>
+      <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--cyan);margin-bottom:8px;">Fix MoMo</div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Balance</span><span style="font-family:var(--fm);font-weight:600;">${fmt(fixIn-fixOut)}</span></div>
+        <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Liquidity</span><span style="font-family:var(--fm);font-weight:600;">${fmt(fixIn)}</span></div>
+      </div>
+      <div class="sum-box" style="border-color:${balance>=0?'var(--gline)':'var(--rline)'};">
+        <div style="font-size:10px;font-weight:700;color:${balance>=0?'var(--green)':'var(--red)'};margin-bottom:8px;">CLOSING BALANCE</div>
+        <div style="font-size:22px;font-weight:900;font-family:var(--fm);color:${balance>=0?'var(--green)':'var(--red)'};">${fmt(balance)}</div>
+        <div style="font-size:9px;color:var(--t4);">RWF · Margin: ${margin}%</div>
+        <div class="sum-row mt8"><span style="font-size:11px;color:var(--t2);">Cash Flow</span><span style="font-weight:700;color:${balance>=0?'var(--green)':'var(--red)'};">${balance>=0?'✓ Positive':'⚠ Negative'}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── DAY NAV ── */
+function buildDayNav(){
+  const y=+$('daily-year').value,m=+$('daily-month').value;
+  const days=daysInMonth(y,m);
+  const txDays=new Set(txOfMonth(y,m).map(t=>+t.date.split('-')[2]));
+  const expDays=new Set(expOfMonth(y,m).map(e=>+e.date.split('-')[2]));
+  const stDays=new Set(stOfMonth(y,m).map(s=>+s.date.split('-')[2]));
+  const allData=new Set([...txDays,...expDays,...stDays]);
+  const DOWS=['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let html='<div class="day-nav">';
+  for(let d=1;d<=days;d++){
+    const dow=DOWS[new Date(y,m,d).getDay()];
+    const has=allData.has(d);
+    const active=String(d).padStart(2,'0')===selDay;
+    const sun=new Date(y,m,d).getDay()===0;
+    html+=`<div class="day-chip${has?' has-data':''}${active?' active':''}" onclick="selectDay(${d})" style="${sun?'opacity:.5;':''}">
+      <div style="font-size:9px;">${dow}</div>
+      <div style="font-size:13px;font-weight:700;">${d}</div>
+    </div>`;
+  }
+  html+='</div>';
+  $('day-nav-wrap').innerHTML=html;
+  renderDailySheet();
+}
+function selectDay(d){selDay=String(d).padStart(2,'0');buildDayNav();}
+
+/* ── DAILY SHEET ── */
+function renderDailySheet(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const tx=txOfDay(y,m,d),ex=expOfDay(y,m,d),st=stOfDay(y,m,d),fund=fundOfDay(y,m,d);
+  const ob=obOfDay(y,m,d);
+  const liq=liqOfDay(y,m,d);
+  const momoOut=sumF(tx,'momo_out'),momoIn=sumF(tx,'momo_in');
+  const cashOut=sumF(tx,'cash_out'),cashIn=sumF(tx,'cash_in');
+  const fixOut=sumF(tx,'fix_out'),fixIn=sumF(tx,'fix_in');
+  const credOut=sumF(tx,'cred_out'),credIn=sumF(tx,'cred_in');
+  const totalIn=momoIn+cashIn+fixIn+credIn;
+
+  // Expenses broken down by payment method
+  const expMomoOut=ex.filter(e=>e.pay_method==='momo_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expCashOut=ex.filter(e=>e.pay_method==='cash_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expFixOut=ex.filter(e=>e.pay_method==='fix_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expCredOut=ex.filter(e=>e.pay_method==='cred_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const totalExp=sumF(ex,'amount');
+
+  // Fund movements: each has from/to/amount. From decreases that source, To increases it.
+  let fundMomoDelta=0,fundCashDelta=0,fundFixDelta=0,fundCredDelta=0;
+  fund.forEach(f=>{
+    const amt=+f.amount||0;
+    if(f.from_acct==='momo')fundMomoDelta-=amt;
+    if(f.from_acct==='cash')fundCashDelta-=amt;
+    if(f.from_acct==='fix')fundFixDelta-=amt;
+    if(f.from_acct==='cred')fundCredDelta-=amt;
+    if(f.to_acct==='momo')fundMomoDelta+=amt;
+    if(f.to_acct==='cash')fundCashDelta+=amt;
+    if(f.to_acct==='fix')fundFixDelta+=amt;
+    if(f.to_acct==='cred')fundCredDelta+=amt;
+  });
+
+  const totalOut=momoOut+cashOut+fixOut+credOut+totalExp;
+  const balance=totalIn-totalOut;
+  const dk=dateKey(y,m,d);
+  const dow=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(y,m,d).getDay()];
+  const dateLabel=`${dow}, ${d} ${MONTHS[m].slice(0,3)} ${y}`;
+
+  const obMomo=ob?.momo||0,obCash=ob?.cash||0,obFix=ob?.fix_momo||0,obCred=ob?.cred_dpo||0;
+  const obTotal=obMomo+obCash+obFix+obCred;
+
+  // TRUE BALANCES = Opening + Received(client+fund) - Paid(client+expense+fund)
+  const momoBalance = obMomo + momoIn - momoOut - expMomoOut + fundMomoDelta;
+  const cashBalance  = obCash  + cashIn  - cashOut  - expCashOut  + fundCashDelta;
+  const fixBalance   = obFix   + fixIn   - fixOut   - expFixOut   + fundFixDelta;
+  const credBalance  = obCred  + credIn  - credOut  - expCredOut  + fundCredDelta;
+  const trueBalance  = momoBalance + cashBalance + fixBalance + credBalance;
+
+  // LIQUIDITY CHECK — money physically on hand, entered manually.
+  // Fees/Charge = Balance − Liquidity (positive = money lost to fees/shortfall, negative = surplus)
+  const hasLiq = !!liq;
+  const liqMomo = liq?+liq.momo||0:0, liqCash = liq?+liq.cash||0:0, liqFix = liq?+liq.fix_momo||0:0;
+  const feeMomo = momoBalance - liqMomo, feeCash = cashBalance - liqCash, feeFix = fixBalance - liqFix;
+
+  $('daily-body').innerHTML=`
+  <!-- DATE HEADER -->
+  <div class="flex ai jb mb12" style="background:var(--s2);border:1px solid var(--line2);border-radius:var(--r8);padding:10px 14px;">
+    <div style="font-size:13px;font-weight:700;color:#58A6FF;">${dateLabel}</div>
+    <div class="flex g12" style="font-size:12px;">
+      <span style="color:var(--cyan);">OB: ${fmt(obTotal)}</span>
+      <span class="num-in">IN: ${fmt(totalIn)}</span>
+      <span class="num-out">OUT: ${fmt(totalOut)}</span>
+      <span class="num-bal">BAL: ${fmt(trueBalance)}</span>
+    </div>
+  </div>
+
+  <!-- OPENING BALANCE (Cash In Source) — like Excel -->
+  <div class="xl-section">
+    <div class="xl-head">
+      <span class="xl-title" style="color:var(--cyan);">💰 Cash In Source — Opening Balance</span>
+      <div class="flex ai g8">
+        ${ob?`<span style="font-size:10px;color:var(--t3);">Total: ${fmt(obTotal)} RWF</span>`:'<span style="font-size:10px;color:var(--red);">Not set for this day</span>'}
+        ${isAdmin?`<button class="btn btn-xs btn-cyan" onclick="openOBModal()">✏️ ${ob?'Edit':'Set'} Balance</button>`:''}
+      </div>
+    </div>
+    <table class="ob-table">
+      <thead>
+        <tr>
+          <th style="text-align:left;">CASH IN SOURCE</th>
+          <th style="color:#58A6FF;">CREDIT / DPO</th>
+          <th style="color:var(--cyan);">Fix Momo</th>
+          <th style="color:var(--purple);">MOMO IN</th>
+          <th style="color:var(--green);">CASH IN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Momo/Capital</td>
+          <td style="color:var(--t4);">—</td>
+          <td style="color:var(--t4);">—</td>
+          <td><span class="ob-val" style="color:${obMomo>0?'var(--purple)':'var(--t4)'};">${obMomo>0?fmt(obMomo):'—'}</span></td>
+          <td style="color:var(--t4);">—</td>
+        </tr>
+        <tr>
+          <td class="row-label">Cash/Capital</td>
+          <td style="color:var(--t4);">—</td>
+          <td style="color:var(--t4);">—</td>
+          <td style="color:var(--t4);">—</td>
+          <td><span class="ob-val" style="color:${obCash>0?'var(--green)':'var(--t4)'};">${obCash>0?fmt(obCash):'—'}</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">Momo Fix</td>
+          <td style="color:var(--t4);">—</td>
+          <td><span class="ob-val" style="color:${obFix>0?'var(--cyan)':'var(--t4)'};">${obFix>0?fmt(obFix):'—'}</span></td>
+          <td style="color:var(--t4);">—</td>
+          <td style="color:var(--t4);">—</td>
+        </tr>
+        <tr style="background:var(--s2);">
+          <td style="font-weight:700;font-size:11px;">TOTAL</td>
+          <td><span style="font-family:var(--fm);font-weight:700;color:${obCred>0?'#58A6FF':'var(--t4)'};">${obCred>0?fmt(obCred):'0'}</span></td>
+          <td><span style="font-family:var(--fm);font-weight:700;color:${obFix>0?'var(--cyan)':'var(--t4)'};">${obFix>0?fmt(obFix):'0'}</span></td>
+          <td><span style="font-family:var(--fm);font-weight:700;color:${obMomo>0?'var(--purple)':'var(--t4)'};">${obMomo>0?fmt(obMomo):'0'}</span></td>
+          <td><span style="font-family:var(--fm);font-weight:700;color:${obCash>0?'var(--green)':'var(--t4)'};">${obCash>0?fmt(obCash):'0'}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div class="xl-section">
+    <div class="xl-head">
+      <span class="xl-title" style="color:#58A6FF;">Transactions — ${dk}</span>
+      <span style="font-size:11px;color:var(--t3);">${tx.length} records</span>
+    </div>
+    <div class="tbl-wrap"><table class="xl-table">
+      <thead><tr>
+        <th>C.ID</th><th>C.NAMES</th><th>DATE</th>
+        <th style="color:var(--red);">MOMO OUT</th>
+        <th style="color:var(--red);">CRED/DPO OUT</th>
+        <th style="color:var(--red);">FIX MOMO OUT</th>
+        <th style="color:var(--red);">CASH OUT</th>
+        <th style="color:var(--green);">MOMO/CAP IN</th>
+        <th style="color:var(--green);">CREDIT/DPO IN</th>
+        <th style="color:var(--green);">FIX MOMO IN</th>
+        <th style="color:var(--green);">CASH IN</th>
+        <th>NOTES</th>
+        <th style="color:var(--gold);">PRODUCTS</th>
+        <th style="color:#58A6FF;">RIDER</th>
+        ${isAdmin?'<th></th>':''}
+      </tr></thead>
+      <tbody>
+      ${tx.map(t=>{
+        const prods=orderProducts.filter(p=>p.transaction_id===t.id);
+        const prodHtml=prods.length===0?'<span style="color:var(--t3);">—</span>':prods.map(p=>
+          `<div style="white-space:nowrap;">${p.product_name||'—'}${p.buy_price>0?` · ${fmt(p.buy_price)}`:''}${p.buying_agent?` <span style="color:var(--t3);">(${p.buying_agent})</span>`:''}</div>`
+        ).join('');
+        const riderHtml=t.rider_name?`${t.rider_name}${t.rider_pay>0?`<div style="color:var(--t3);font-size:10px;">${fmt(t.rider_pay)} RWF</div>`:''}`:'<span style="color:var(--t3);">—</span>';
+        return`<tr>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--t2);">${t.client_id||'—'}</td>
+        <td style="font-weight:500;">${t.client_name||'—'}</td>
+        <td style="font-size:11px;color:var(--t3);">${t.date}</td>
+        <td class="num-out tr">${t.momo_out>0?fmt(t.momo_out):''}</td>
+        <td class="num-out tr">${t.cred_out>0?fmt(t.cred_out):''}</td>
+        <td class="num-out tr">${t.fix_out>0?fmt(t.fix_out):''}</td>
+        <td class="num-out tr">${t.cash_out>0?fmt(t.cash_out):''}</td>
+        <td class="num-in tr">${t.momo_in>0?fmt(t.momo_in):''}</td>
+        <td class="num-in tr">${t.cred_in>0?fmt(t.cred_in):''}</td>
+        <td class="num-in tr">${t.fix_in>0?fmt(t.fix_in):''}</td>
+        <td class="num-in tr">${t.cash_in>0?fmt(t.cash_in):''}</td>
+        <td style="font-size:11px;color:var(--t3);">${t.notes||''}</td>
+        <td style="font-size:10.5px;">${prodHtml}</td>
+        <td style="font-size:11px;">${riderHtml}</td>
+        ${isAdmin?`<td><div class="flex g4">
+          <button class="btn btn-xs" onclick="editTx(${t.id})" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">✏️</button>
+          <button class="btn btn-xs btn-red" onclick="delTx(${t.id})">✕</button>
+        </div></td>`:''}
+      </tr>`;}).join('')}
+      ${tx.length===0?`<tr><td colspan="${isAdmin?15:14}" class="tc" style="color:var(--t3);padding:16px;">No transactions recorded</td></tr>`:''}
+      <tr style="background:var(--s2);font-weight:700;font-size:11px;">
+        <td colspan="3">FUNDS /+++/--</td>
+        <td class="num-out tr">${fmt(momoOut)}</td>
+        <td class="num-out tr">${fmt(credOut)}</td>
+        <td class="num-out tr">${fmt(fixOut)}</td>
+        <td class="num-out tr">${fmt(cashOut)}</td>
+        <td class="num-in tr">${fmt(momoIn)}</td>
+        <td class="num-in tr">${fmt(credIn)}</td>
+        <td class="num-in tr">${fmt(fixIn)}</td>
+        <td class="num-in tr">${fmt(cashIn)}</td>
+        <td colspan="${isAdmin?4:3}"></td>
+      </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- EXPENSES -->
+  <div class="xl-section">
+    <div class="xl-head">
+      <span class="xl-title" style="color:var(--red);">Expenses /</span>
+      <span class="num-out">${fmt(totalExp)} RWF</span>
+    </div>
+    <table class="xl-table">
+      <thead><tr><th>Description</th><th>Category</th><th>Paid With</th><th class="tr">Total (RWF)</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>
+      ${ex.map(e=>{
+        const pmLabel={momo_out:'MoMo',cash_out:'Cash',fix_out:'Fix Momo',cred_out:'Cred/DPO'}[e.pay_method]||'MoMo';
+        return`<tr>
+        <td style="font-weight:500;">${e.description||'—'}</td>
+        <td style="color:var(--t2);">${e.category||'—'}</td>
+        <td><span class="tag" style="background:var(--rbg);color:var(--red);border:1px solid var(--rline);font-size:10px;padding:2px 7px;border-radius:999px;">${pmLabel}</span></td>
+        <td class="num-out tr">${fmt(e.amount)}</td>
+        ${isAdmin?`<td><div class="flex g4">
+          <button class="btn btn-xs" onclick="editExp(${e.id})" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">✏️</button>
+          <button class="btn btn-xs btn-red" onclick="delExp(${e.id})">✕</button>
+        </div></td>`:''}
+      </tr>`;}).join('')}
+      ${ex.length===0?`<tr><td colspan="${isAdmin?5:4}" class="tc" style="color:var(--t3);padding:14px;">No expenses</td></tr>`:''}
+      <tr class="tot"><td colspan="3" style="font-weight:700;">Total EXP</td><td class="num-out tr">${fmt(totalExp)}</td>${isAdmin?'<td></td>':''}</tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FUNDS /+++/-- -->
+  <div class="xl-section">
+    <div class="xl-head">
+      <span class="xl-title" style="color:#C084FC;">🔁 Funds /+++/-- (Internal Transfers)</span>
+      <span style="font-size:11px;color:var(--t3);">${fund.length} movement${fund.length!==1?'s':''}</span>
+    </div>
+    <table class="xl-table">
+      <thead><tr><th>Description</th><th>From</th><th>To</th><th class="tr">Amount (RWF)</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>
+      ${fund.map(f=>{
+        const lbl={momo:'MoMo',cash:'Cash',fix:'Fix Momo',cred:'Cred/DPO'};
+        return`<tr>
+        <td style="font-weight:500;">${f.description||'—'}</td>
+        <td style="color:var(--red);">${f.from_acct?lbl[f.from_acct]:'—'}</td>
+        <td style="color:var(--green);">${f.to_acct?lbl[f.to_acct]:'—'}</td>
+        <td style="font-family:var(--fm);font-weight:700;color:var(--gold);" class="tr">${fmt(f.amount)}</td>
+        ${isAdmin?`<td><div class="flex g4">
+          <button class="btn btn-xs" onclick="editFund(${f.id})" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">✏️</button>
+          <button class="btn btn-xs btn-red" onclick="delFund(${f.id})">✕</button>
+        </div></td>`:''}
+      </tr>`;}).join('')}
+      ${fund.length===0?`<tr><td colspan="${isAdmin?5:4}" class="tc" style="color:var(--t3);padding:14px;">No fund movements recorded</td></tr>`:''}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STOCK IN -->
+  <div class="xl-section">
+    <div class="xl-head">
+      <span class="xl-title" style="color:var(--gold);">Stock IN</span>
+      <span class="num-gold">${fmt(st.reduce((s,x)=>s+(x.qty||0)*(x.cost_unit||0),0))} RWF total</span>
+    </div>
+    <div class="tbl-wrap"><table class="xl-table">
+      <thead><tr><th>Item</th><th>Date</th><th>Payment</th><th>Qty</th><th class="tr">Cost/Unit</th><th class="tr">No.Sold</th><th class="tr">Remaining</th><th class="tr">COGS</th><th class="tr">Stock Value</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>
+      ${st.map(s=>`<tr>
+        <td style="font-weight:500;">${s.item_name||'—'}</td>
+        <td style="font-size:11px;color:var(--t3);">${s.date}</td>
+        <td style="color:var(--t2);text-transform:capitalize;">${s.payment||'—'}</td>
+        <td>${s.qty||0}</td>
+        <td class="tr">${fmt(s.cost_unit)}</td>
+        <td class="tr">${s.no_sold||0}</td>
+        <td class="tr">${s.remaining||0}</td>
+        <td class="num-out tr">${fmt((s.no_sold||0)*(s.cost_unit||0))}</td>
+        <td class="num-gold tr">${fmt((s.qty||0)*(s.cost_unit||0))}</td>
+        ${isAdmin?`<td><div class="flex g4">
+          <button class="btn btn-xs" onclick="editStock(${s.id})" style="color:#58A6FF;border-color:rgba(11,130,230,.3);">✏️</button>
+          <button class="btn btn-xs btn-red" onclick="delStock(${s.id})">✕</button>
+        </div></td>`:''}
+      </tr>`).join('')}
+      ${st.length===0?`<tr><td colspan="${isAdmin?10:9}" class="tc" style="color:var(--t3);padding:14px;">No stock entries</td></tr>`:''}
+      <tr class="tot"><td colspan="${isAdmin?8:8}" style="font-weight:700;">Total Stock Value</td>
+        <td class="num-gold tr">${fmt(st.reduce((s,x)=>s+(x.qty||0)*(x.cost_unit||0),0))}</td>
+        ${isAdmin?'<td></td>':''}
+      </tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- TOTAL SECTION -->
+  <div style="background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);padding:14px 16px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;">Total Section — ${dateLabel}</div>
+    <div class="g4g">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--red);margin-bottom:8px;">OUT SUMMARY</div>
+        ${[['MoMo Code Out',momoOut],['Cred/DPO out',credOut],['Fix MoMo Out',fixOut],['Cash Out',cashOut]].map(([l,v])=>`<div class="sum-row"><span style="font-size:11px;color:var(--t2);">${l}</span><span class="num-out" style="font-size:12px;">${fmt(v)}</span></div>`).join('')}
+        <div class="sum-row" style="border-top:1px solid var(--line2);padding-top:4px;margin-top:2px;"><span style="font-size:10px;color:var(--t3);">Exp via MoMo</span><span class="num-out" style="font-size:11px;">${fmt(expMomoOut)}</span></div>
+        <div class="sum-row"><span style="font-size:10px;color:var(--t3);">Exp via Cash</span><span class="num-out" style="font-size:11px;">${fmt(expCashOut)}</span></div>
+        <div class="sum-row"><span style="font-size:10px;color:var(--t3);">Exp via Fix</span><span class="num-out" style="font-size:11px;">${fmt(expFixOut)}</span></div>
+        <div class="sum-row"><span style="font-size:10px;color:var(--t3);">Exp via Cred</span><span class="num-out" style="font-size:11px;">${fmt(expCredOut)}</span></div>
+        <div class="sum-row" style="border-top:1px solid var(--rline);padding-top:6px;margin-top:4px;"><span style="font-weight:700;">Money Out</span><span class="num-out" style="font-size:14px;">${fmt(totalOut)}</span></div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:8px;">IN SUMMARY</div>
+        ${[['Cred/DPO in',credIn],['MoMo Code In',momoIn],['Cash IN',cashIn],['Fix MoMo IN',fixIn]].map(([l,v])=>`<div class="sum-row"><span style="font-size:11px;color:var(--t2);">${l}</span><span class="num-in" style="font-size:12px;">${fmt(v)}</span></div>`).join('')}
+        <div class="sum-row" style="border-top:1px solid var(--gline);padding-top:6px;margin-top:4px;"><span style="font-weight:700;">Money In</span><span class="num-in" style="font-size:14px;">${fmt(totalIn)}</span></div>
+      </div>
+      <div>
+        <div class="flex ai jb mb8">
+          <span style="font-size:10px;font-weight:700;color:var(--purple);">BALANCES & LIQUIDITY CHECK</span>
+          ${isAdmin?`<button class="btn btn-xs" onclick="openLiqModal()" style="color:var(--gold);border-color:rgba(210,153,34,.3);">💧 ${hasLiq?'Edit':'Set'}</button>`:''}
+        </div>
+        <table style="width:100%;font-size:11px;border-collapse:collapse;">
+          <thead><tr style="border-bottom:1px solid var(--line2);">
+            <th style="text-align:left;padding:3px 4px;color:var(--t3);font-size:9px;font-weight:700;">ACCOUNT</th>
+            <th style="text-align:right;padding:3px 4px;color:var(--t3);font-size:9px;font-weight:700;">BALANCE</th>
+            <th style="text-align:right;padding:3px 4px;color:var(--t3);font-size:9px;font-weight:700;">LIQUIDITY</th>
+            <th style="text-align:right;padding:3px 4px;color:var(--t3);font-size:9px;font-weight:700;">FEES/CHARGE</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td style="padding:5px 4px;color:var(--t2);">MoMo Code</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${momoBalance>=0?'var(--purple)':'var(--red)'};">${fmt(momoBalance)}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);color:${hasLiq?'var(--text)':'var(--t4)'};">${hasLiq?fmt(liqMomo):'—'}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${!hasLiq?'var(--t4)':(feeMomo===0?'var(--green)':'var(--gold)')};">${hasLiq?fmt(feeMomo):'—'}</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 4px;color:var(--t2);">CASH</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${cashBalance>=0?'var(--green)':'var(--red)'};">${fmt(cashBalance)}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);color:${hasLiq?'var(--text)':'var(--t4)'};">${hasLiq?fmt(liqCash):'—'}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${!hasLiq?'var(--t4)':(feeCash===0?'var(--green)':'var(--gold)')};">${hasLiq?fmt(feeCash):'—'}</td>
+            </tr>
+            <tr>
+              <td style="padding:5px 4px;color:var(--t2);">Fix MoMo</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${fixBalance>=0?'var(--cyan)':'var(--red)'};">${fmt(fixBalance)}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);color:${hasLiq?'var(--text)':'var(--t4)'};">${hasLiq?fmt(liqFix):'—'}</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${!hasLiq?'var(--t4)':(feeFix===0?'var(--green)':'var(--gold)')};">${hasLiq?fmt(feeFix):'—'}</td>
+            </tr>
+            <tr style="border-top:1px solid var(--line2);">
+              <td style="padding:5px 4px;color:#58A6FF;">Cred/DPO</td>
+              <td style="padding:5px 4px;text-align:right;font-family:var(--fm);font-weight:700;color:${credBalance>=0?'#58A6FF':'var(--red)'};">${fmt(credBalance)}</td>
+              <td colspan="2" style="padding:5px 4px;text-align:right;font-size:9px;color:var(--t4);">not physical cash</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:9px;color:var(--t3);margin-top:6px;">${hasLiq?'Fees/Charge = Balance − Liquidity. A non-zero value means system balance and money on hand don\'t match.':'No liquidity check recorded for this day yet.'}</div>
+      </div>
+      <div style="background:${trueBalance>=0?'rgba(63,185,80,.07)':'rgba(248,81,73,.07)'};border:1px solid ${trueBalance>=0?'var(--gline)':'var(--rline)'};border-radius:var(--r8);padding:12px;">
+        <div style="font-size:10px;font-weight:700;color:${trueBalance>=0?'var(--green)':'var(--red)'};margin-bottom:6px;">CLOSING BALANCE</div>
+        <div style="font-size:22px;font-weight:900;font-family:var(--fm);color:${trueBalance>=0?'var(--green)':'var(--red)'};">${fmt(trueBalance)}</div>
+        <div style="font-size:9px;color:var(--t4);margin-top:2px;">RWF</div>
+        <div class="sum-row mt8" style="border-top:1px solid var(--line2);padding-top:6px;margin-top:6px;">
+          <span style="font-size:10px;color:var(--t3);">Opening Total</span>
+          <span style="font-family:var(--fm);font-size:11px;color:var(--cyan);">${fmt(obTotal)}</span>
+        </div>
+        <div class="sum-row">
+          <span style="font-size:10px;color:var(--t3);">+ Received</span>
+          <span class="num-in" style="font-size:11px;">+${fmt(totalIn)}</span>
+        </div>
+        <div class="sum-row">
+          <span style="font-size:10px;color:var(--t3);">− Paid Out+Exp</span>
+          <span class="num-out" style="font-size:11px;">−${fmt(totalOut)}</span>
+        </div>
+        <div class="sum-row" style="border-top:1px solid var(--line2);padding-top:4px;margin-top:4px;">
+          <span style="font-size:11px;font-weight:700;">Cash Flow</span>
+          <span style="font-weight:700;color:${trueBalance>=0?'var(--green)':'var(--red)'};">${trueBalance>=0?'✓ Positive':'⚠ Negative'}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── FUND MOVEMENT MODAL ── */
+function openFundModal(){
+  $('fund-modal-title').textContent='Add Fund Movement';
+  $('fund-edit-id').value='';
+  $('fund-save-btn').textContent='Save Fund Movement';
+  $('fund-desc').value='';$('fund-amount').value='';
+  $('fund-from').value='';$('fund-to').value='';
+  setToday('fund-date');
+  $('fund-modal').classList.remove('hidden');
+}
+function editFund(id){
+  const f=fundMovements.find(x=>x.id===id);if(!f)return;
+  $('fund-modal-title').textContent='Edit Fund Movement';
+  $('fund-edit-id').value=String(id);
+  $('fund-save-btn').textContent='Update Fund Movement';
+  $('fund-desc').value=f.description||'';
+  $('fund-date').value=f.date||'';
+  $('fund-from').value=f.from_acct||'';
+  $('fund-to').value=f.to_acct||'';
+  $('fund-amount').value=fmtInput(f.amount||0);
+  $('fund-modal').classList.remove('hidden');
+}
+async function saveFund(){
+  const desc=$('fund-desc').value.trim(),date=$('fund-date').value;
+  const from_acct=$('fund-from').value,to_acct=$('fund-to').value;
+  const amount=numVal('fund-amount');
+  if(!date||!amount){toast('Date and amount required',false);return;}
+  if(!from_acct&&!to_acct){toast('Select at least From or To account',false);return;}
+  const editId=$('fund-edit-id').value;
+  const payload={description:desc,date,from_acct:from_acct||null,to_acct:to_acct||null,amount};
+  const btn=$('fund-save-btn');btn.disabled=true;
+  let ok=false;
+  if(editId&&editId!==''){const res=await sbPatch('fin_fund_movements',payload,{id:editId});ok=res.ok;}
+  else{const res=await sbInsert('fin_fund_movements',payload);ok=res.ok;}
+  btn.disabled=false;btn.textContent=editId?'Update Fund Movement':'Save Fund Movement';
+  if(!ok){toast('Error saving fund movement',false);return;}
+  await loadAll();closeModal('fund-modal');
+  toast(editId?'Fund movement updated ✓':'Fund movement saved ✓');
+  buildDayNav();renderDashboard();
+}
+async function delFund(id){if(!await confirm2('Delete fund movement?','Cannot be undone.'))return;if(await sbDelete('fin_fund_movements',{id})){await loadAll();buildDayNav();toast('Deleted');}}
+
+/* ── OPENING BALANCE MODAL ── */
+function openOBModal(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const ob=openingBalances.find(o=>o.date===dk)||null;
+  const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(y,m,d).getDay()];
+  $('ob-title').textContent=(ob?'Edit':'Set')+' Opening Balance';
+  $('ob-date-label').textContent=`${dow} ${d} ${MONTHS[m]} ${y}`;
+  $('ob-momo').value=ob?fmtInput(ob.momo):'';
+  $('ob-cash').value=ob?fmtInput(ob.cash):'';
+  $('ob-fix').value=ob?fmtInput(ob.fix_momo):'';
+  $('ob-cred').value=ob?fmtInput(ob.cred_dpo):'';
+  $('ob-edit-id').value=ob?String(ob.id):'';
+  $('ob-save-btn').textContent=ob?'💾 Update Balance':'💾 Save Balance';
+  $('ob-modal').classList.remove('hidden');
+}
+
+async function saveOB(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const momo=numVal('ob-momo');
+  const cash=numVal('ob-cash');
+  const fix_momo=numVal('ob-fix');
+  const cred_dpo=numVal('ob-cred');
+  const rawId=$('ob-edit-id').value;
+  let editId=rawId&&rawId.trim()!==''?rawId.trim():null;
+  const payload={date:dk,momo,cash,fix_momo,cred_dpo};
+  const btn=$('ob-save-btn');
+  btn.disabled=true;btn.textContent='Saving…';
+  let ok=false;
+  if(editId){
+    const res=await sbPatch('fin_opening_balances',{momo,cash,fix_momo,cred_dpo},{id:editId});
+    ok=res.ok;
+  }else{
+    let res=await sbInsert('fin_opening_balances',payload);
+    if(!res.ok){
+      // A row for this date may already exist server-side even though
+      // the form didn't detect it (e.g. stale local cache). Re-fetch
+      // and retry as an update instead of failing outright.
+      const fresh=await sbGet('fin_opening_balances');
+      const existing=fresh.find(o=>o.date===dk);
+      if(existing){
+        editId=String(existing.id);
+        const retry=await sbPatch('fin_opening_balances',{momo,cash,fix_momo,cred_dpo},{id:editId});
+        ok=retry.ok;
+      }
+    }else{
+      ok=true;
+    }
+  }
+  btn.disabled=false;
+  btn.textContent=editId?'💾 Update Balance':'💾 Save Balance';
+  if(!ok){
+    toast('Error saving opening balance — please try again',false);
+    return;
+  }
+  openingBalances=(await sbGet('fin_opening_balances')).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  closeModal('ob-modal');
+  toast(editId?'Opening balance updated ✓':'Opening balance saved ✓');
+  renderDailySheet();
+}
+
+/* ── LIQUIDITY CHECK MODAL ── */
+function openLiqModal(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const liq=liqOfDay(y,m,d);
+  const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(y,m,d).getDay()];
+  $('liq-title').textContent=(liq?'Edit':'Set')+' Liquidity Check';
+  $('liq-date-label').textContent=`Money physically on hand — ${dow} ${d} ${MONTHS[m]} ${y}`;
+  $('liq-momo').value=liq?fmtInput(liq.momo):'';
+  $('liq-cash').value=liq?fmtInput(liq.cash):'';
+  $('liq-fix').value=liq?fmtInput(liq.fix_momo):'';
+  $('liq-edit-id').value=liq?String(liq.id):'';
+  $('liq-save-btn').textContent=liq?'💾 Update Liquidity Check':'💾 Save Liquidity Check';
+  $('liq-modal').classList.remove('hidden');
+}
+
+async function saveLiq(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const momo=numVal('liq-momo');
+  const cash=numVal('liq-cash');
+  const fix_momo=numVal('liq-fix');
+  const rawId=$('liq-edit-id').value;
+  let editId=rawId&&rawId.trim()!==''?rawId.trim():null;
+  const payload={date:dk,momo,cash,fix_momo};
+  const btn=$('liq-save-btn');
+  btn.disabled=true;btn.textContent='Saving…';
+  let ok=false;
+  if(editId){
+    const res=await sbPatch('fin_liquidity',{momo,cash,fix_momo},{id:editId});
+    ok=res.ok;
+  }else{
+    let res=await sbInsert('fin_liquidity',payload);
+    if(!res.ok){
+      const fresh=await sbGet('fin_liquidity');
+      const existing=fresh.find(l=>l.date===dk);
+      if(existing){
+        editId=String(existing.id);
+        const retry=await sbPatch('fin_liquidity',{momo,cash,fix_momo},{id:editId});
+        ok=retry.ok;
+      }
+    }else{
+      ok=true;
+    }
+  }
+  btn.disabled=false;
+  btn.textContent=editId?'💾 Update Liquidity Check':'💾 Save Liquidity Check';
+  if(!ok){
+    toast('Error saving liquidity check — please try again',false);
+    return;
+  }
+  liquidityChecks=(await sbGet('fin_liquidity')).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  closeModal('liq-modal');
+  toast(editId?'Liquidity check updated ✓':'Liquidity check saved ✓');
+  renderDailySheet();
+}
+
+/* ── TRANSACTION MODAL ── */
+/* ── ORDER PRODUCT LINES (per-transaction) ── */
+function addProductRow(data){
+  data=data||{};
+  const esc=s=>String(s||'').replace(/"/g,'&quot;');
+  const wrap=document.createElement('div');
+  wrap.className='flex g6 ai';
+  wrap.setAttribute('data-product-row','');
+  wrap.dataset.id=data.id||'';
+  wrap.innerHTML=`
+    <input placeholder="Product name" class="prod-name" style="flex:2;min-width:0;" value="${esc(data.product_name)}"/>
+    <input type="text" inputmode="decimal" class="money-in prod-price" placeholder="Buy price" style="flex:1;min-width:0;" value="${data.buy_price?fmtInput(data.buy_price):''}"/>
+    <input placeholder="Buying agent" class="prod-agent" style="flex:1.3;min-width:0;" value="${esc(data.buying_agent)}"/>
+    <button type="button" class="btn btn-xs btn-red" onclick="this.closest('[data-product-row]').remove()">✕</button>`;
+  $('tx-products-list').appendChild(wrap);
+}
+function renderProductRows(rows){
+  $('tx-products-list').innerHTML='';
+  if(!rows||rows.length===0){addProductRow();}
+  else rows.forEach(r=>addProductRow(r));
+}
+function collectProductRows(){
+  return[...document.querySelectorAll('#tx-products-list [data-product-row]')].map(row=>({
+    id:row.dataset.id||null,
+    product_name:row.querySelector('.prod-name').value.trim(),
+    buy_price:parseFloat((row.querySelector('.prod-price').value||'').replace(/,/g,''))||0,
+    buying_agent:row.querySelector('.prod-agent').value.trim(),
+  })).filter(p=>p.product_name||p.buy_price||p.buying_agent);
+}
+// Reconciles the product rows shown in the modal against what's already
+// saved for this transaction: deletes rows that were removed, updates
+// rows that already had an id, inserts brand-new rows.
+async function saveProductsForTx(txId){
+  const existing=orderProducts.filter(p=>p.transaction_id===txId);
+  const current=collectProductRows();
+  const currentIds=new Set(current.filter(p=>p.id).map(p=>String(p.id)));
+  for(const ex of existing){
+    if(!currentIds.has(String(ex.id))) await sbDelete('fin_order_products',{id:ex.id});
+  }
+  for(const p of current){
+    const payload={transaction_id:txId,product_name:p.product_name,buy_price:p.buy_price,buying_agent:p.buying_agent};
+    if(p.id) await sbPatch('fin_order_products',payload,{id:p.id});
+    else await sbInsert('fin_order_products',payload);
+  }
+}
+
+function openTxModal(){
+  $('tx-modal-title').textContent='Add Transaction';
+  $('tx-edit-id').value='';
+  $('tx-save-btn').textContent='Save Transaction';
+  ['tx-cid','tx-name','tx-notes','tx-cred-out','tx-momo-out','tx-fix-out','tx-cash-out','tx-momo-in','tx-cred-in','tx-fix-in','tx-cashin','tx-rider-name','tx-rider-pay'].forEach(id=>$(id).value='');
+  renderProductRows([]);
+  setToday('tx-date');
+  $('tx-modal').classList.remove('hidden');
+}
+function editTx(id){
+  const t=transactions.find(x=>x.id===id);if(!t)return;
+  $('tx-modal-title').textContent='Edit Transaction';
+  $('tx-edit-id').value=String(id);
+  $('tx-save-btn').textContent='Update Transaction';
+  $('tx-cid').value=t.client_id||'';
+  $('tx-name').value=t.client_name||'';
+  $('tx-date').value=t.date||'';
+  $('tx-notes').value=t.notes||'';
+  $('tx-cred-out').value=fmtInput(t.cred_out||0);
+  $('tx-momo-out').value=fmtInput(t.momo_out||0);
+  $('tx-fix-out').value=fmtInput(t.fix_out||0);
+  $('tx-cash-out').value=fmtInput(t.cash_out||0);
+  $('tx-momo-in').value=fmtInput(t.momo_in||0);
+  $('tx-cred-in').value=fmtInput(t.cred_in||0);
+  $('tx-fix-in').value=fmtInput(t.fix_in||0);
+  $('tx-cashin').value=fmtInput(t.cash_in||0);
+  $('tx-rider-name').value=t.rider_name||'';
+  $('tx-rider-pay').value=fmtInput(t.rider_pay||0);
+  renderProductRows(orderProducts.filter(p=>p.transaction_id===id));
+  $('tx-modal').classList.remove('hidden');
+}
+async function saveTx(){
+  const cid=$('tx-cid').value.trim(),name=$('tx-name').value.trim();
+  const date=$('tx-date').value,notes=$('tx-notes').value;
+  const cred_out=numVal('tx-cred-out');
+  const momo_out=numVal('tx-momo-out');
+  const fix_out=numVal('tx-fix-out');
+  const cash_out=numVal('tx-cash-out');
+  const momo_in=numVal('tx-momo-in');
+  const cred_in=numVal('tx-cred-in');
+  const fix_in=numVal('tx-fix-in');
+  const cash_in=numVal('tx-cashin');
+  const rider_name=$('tx-rider-name').value.trim();
+  const rider_pay=numVal('tx-rider-pay');
+  if(!date){toast('Date required',false);return;}
+  if(!cred_out&&!momo_out&&!fix_out&&!cash_out&&!momo_in&&!cred_in&&!fix_in&&!cash_in){toast('Enter at least one amount',false);return;}
+  const btn=$('tx-save-btn');btn.disabled=true;
+  const rawId=$('tx-edit-id').value;
+  const editId=rawId&&rawId.trim()!==''?rawId.trim():null;
+  const payload={client_id:cid,client_name:name,date,cred_out,momo_out,cash_out,fix_out,momo_in,cred_in,fix_in,cash_in,notes,rider_name,rider_pay};
+  btn.textContent=editId?'Updating…':'Saving…';
+  let ok=false,txId=editId;
+  if(editId){
+    const res=await sbPatch('fin_transactions',payload,{id:editId});ok=res.ok;
+  }else{
+    const res=await sbInsert('fin_transactions',payload);ok=res.ok;
+    if(ok)txId=res.data.id;
+  }
+  if(ok)await saveProductsForTx(txId);
+  btn.disabled=false;btn.textContent=editId?'Update Transaction':'Save Transaction';
+  if(!ok){toast('Error saving',false);return;}
+  await loadAll();closeModal('tx-modal');
+  toast(editId?'Transaction updated ✓':'Transaction saved ✓');
+  renderDashboard();buildDayNav();
+}
+async function delTx(id){if(!await confirm2('Delete transaction?','Cannot be undone.'))return;if(await sbDelete('fin_transactions',{id})){await loadAll();renderDashboard();buildDayNav();toast('Deleted');}}
+
+/* ── EXPENSE MODAL ── */
+function selectExpPay(btn){
+  document.querySelectorAll('.exp-pay-btn').forEach(b=>{
+    b.style.background='transparent';b.style.color='var(--t2)';b.style.borderColor='var(--line2)';
+  });
+  btn.style.background='var(--rbg)';btn.style.color='var(--red)';btn.style.borderColor='var(--rline)';
+  $('exp-pay-method').value=btn.dataset.val;
+}
+function openExpModal(){
+  $('exp-modal-title').textContent='Add Expense';
+  $('exp-edit-id').value='';
+  $('exp-save-btn').textContent='Save Expense';
+  $('exp-desc').value='';$('exp-amount').value='';
+  document.querySelectorAll('.exp-pay-btn').forEach(b=>{b.style.background='transparent';b.style.color='var(--t2)';b.style.borderColor='var(--line2)';});
+  const first=document.querySelector('.exp-pay-btn');
+  if(first){first.style.background='var(--rbg)';first.style.color='var(--red)';first.style.borderColor='var(--rline)';}
+  $('exp-pay-method').value='momo_out';
+  setToday('exp-date');
+  $('exp-modal').classList.remove('hidden');
+}
+function editExp(id){
+  const e=expenses.find(x=>x.id===id);if(!e)return;
+  $('exp-modal-title').textContent='Edit Expense';
+  $('exp-edit-id').value=String(id);
+  $('exp-save-btn').textContent='Update Expense';
+  $('exp-desc').value=e.description||'';
+  $('exp-cat').value=e.category||'Food';
+  $('exp-date').value=e.date||'';
+  $('exp-amount').value=fmtInput(e.amount||0);
+  const pm=e.pay_method||'momo_out';
+  $('exp-pay-method').value=pm;
+  document.querySelectorAll('.exp-pay-btn').forEach(b=>{
+    const active=b.dataset.val===pm;
+    b.style.background=active?'var(--rbg)':'transparent';
+    b.style.color=active?'var(--red)':'var(--t2)';
+    b.style.borderColor=active?'var(--rline)':'var(--line2)';
+  });
+  $('exp-modal').classList.remove('hidden');
+}
+async function saveExp(){
+  const desc=$('exp-desc').value.trim(),cat=$('exp-cat').value;
+  const date=$('exp-date').value,amount=numVal('exp-amount');
+  const pay_method=$('exp-pay-method').value||'momo_out';
+  if(!date||!amount){toast('Date and amount required',false);return;}
+  const editId=$('exp-edit-id').value;
+  const payload={description:desc,category:cat,date,amount,pay_method};
+  let ok=false;
+  if(editId&&editId!==''){const res=await sbPatch('fin_expenses',payload,{id:editId});ok=res.ok;}
+  else{const res=await sbInsert('fin_expenses',payload);ok=res.ok;}
+  if(!ok){toast('Error saving',false);return;}
+  await loadAll();closeModal('exp-modal');
+  toast(editId?'Expense updated ✓':'Expense saved ✓');
+  renderDashboard();buildDayNav();
+}
+async function delExp(id){if(!await confirm2('Delete expense?','Cannot be undone.'))return;if(await sbDelete('fin_expenses',{id})){await loadAll();renderDashboard();buildDayNav();toast('Deleted');}}
+
+/* ── STOCK MODAL ── */
+function openStockModal(){
+  $('stock-modal-title').textContent='Add Stock In';
+  $('st-edit-id').value='';
+  $('stock-save-btn').textContent='Save Stock';
+  ['st-item','st-qty','st-cost','st-sold','st-rem','st-sellcost'].forEach(id=>$(id).value='');
+  setToday('st-date');
+  $('stock-modal').classList.remove('hidden');
+}
+function editStock(id){
+  const s=stockItems.find(x=>x.id===id);if(!s)return;
+  $('stock-modal-title').textContent='Edit Stock';
+  $('st-edit-id').value=String(id);
+  $('stock-save-btn').textContent='Update Stock';
+  $('st-item').value=s.item_name||'';
+  $('st-date').value=s.date||'';
+  $('st-qty').value=s.qty||0;
+  $('st-cost').value=fmtInput(s.cost_unit||0);
+  $('st-pay').value=s.payment||'cash';
+  $('st-sold').value=s.no_sold||0;
+  $('st-rem').value=s.remaining||0;
+  $('st-sellcost').value=fmtInput(s.sell_cost||0);
+  $('stock-modal').classList.remove('hidden');
+}
+async function saveStock(){
+  const item=$('st-item').value.trim(),date=$('st-date').value;
+  const qty=+$('st-qty').value||0,cost_unit=numVal('st-cost');
+  const payment=$('st-pay').value,no_sold=+$('st-sold').value||0;
+  const remaining=+$('st-rem').value||0,sell_cost=numVal('st-sellcost');
+  if(!item||!date){toast('Item and date required',false);return;}
+  const editId=$('st-edit-id').value;
+  const payload={item_name:item,date,qty,cost_unit,payment,no_sold,remaining,sell_cost};
+  let ok=false;
+  if(editId&&editId!==''){const res=await sbPatch('fin_stock',payload,{id:editId});ok=res.ok;}
+  else{const res=await sbInsert('fin_stock',payload);ok=res.ok;}
+  if(!ok){toast('Error saving',false);return;}
+  await loadAll();closeModal('stock-modal');
+  toast(editId?'Stock updated ✓':'Stock saved ✓');
+  buildDayNav();renderDashboard();
+}
+async function delStock(id){if(!await confirm2('Delete stock?','Cannot be undone.'))return;if(await sbDelete('fin_stock',{id})){await loadAll();buildDayNav();toast('Deleted');}}
+
+/* ── WEEKLY ── */
+function getWeeks(y,m){const days=daysInMonth(y,m),weeks=[];let cur=[];for(let d=1;d<=days;d++){const dow=new Date(y,m,d).getDay();if(dow===1&&cur.length){weeks.push(cur);cur=[];}if(dow!==0)cur.push(d);}if(cur.length)weeks.push(cur);return weeks;}
+
+function renderWeekly(){
+  const y=+$('wk-year').value,m=+$('wk-month').value;
+  const weeks=getWeeks(y,m);
+  let html='';
+  weeks.forEach((wkDays,wi)=>{
+    const allTx=[],allEx=[];
+    wkDays.forEach(d=>{allTx.push(...txOfDay(y,m,d));allEx.push(...expOfDay(y,m,d));});
+    const momoIn=sumF(allTx,'momo_in'),momoOut=sumF(allTx,'momo_out');
+    const cashIn=sumF(allTx,'cash_in'),cashOut=sumF(allTx,'cash_out');
+    const fixIn=sumF(allTx,'fix_in'),fixOut=sumF(allTx,'fix_out');
+    const credIn=sumF(allTx,'cred_in'),credOut=sumF(allTx,'cred_out');
+    const totalIn=momoIn+cashIn+fixIn+credIn;
+    const totalExp=sumF(allEx,'amount');
+    const totalOut=momoOut+cashOut+fixOut+credOut+totalExp;
+    html+=`<div class="xl-section mb14">
+      <div class="xl-head">
+        <span class="xl-title" style="color:#58A6FF;">Week ${wi+1} — ${MONTHS[m]} ${y}</span>
+        <div class="flex g12 ai" style="font-size:12px;">
+          <span class="num-in">IN: ${fmt(totalIn)}</span>
+          <span class="num-out">OUT: ${fmt(totalOut)}</span>
+          <span class="num-bal">BAL: ${fmt(totalIn-totalOut)}</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+      ${wkDays.map(day=>{
+        const dTx=txOfDay(y,m,day),dEx=expOfDay(y,m,day);
+        const dIn=sumF(dTx,'momo_in')+sumF(dTx,'cash_in')+sumF(dTx,'fix_in')+sumF(dTx,'cred_in');
+        const dOut=sumF(dTx,'momo_out')+sumF(dTx,'cash_out')+sumF(dTx,'fix_out')+sumF(dTx,'cred_out');
+        const dExp=sumF(dEx,'amount');
+        const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(y,m,day).getDay()];
+        return`<div style="padding:10px 12px;border-right:1px solid var(--line2);cursor:pointer;" onclick="goToDay(${day})">
+          <div style="font-size:10px;font-weight:700;color:${dTx.length>0?'var(--b)':'var(--t4)'};margin-bottom:4px;">${dow} ${day}${dTx.length>0?` (${dTx.length})`:''}</div>
+          ${dIn?`<div class="num-in" style="font-size:11px;">+${fmt(dIn)}</div>`:''}
+          ${dOut?`<div class="num-out" style="font-size:11px;">-${fmt(dOut)}</div>`:''}
+          ${dExp?`<div style="font-size:10px;color:var(--red);">Exp:${fmt(dExp)}</div>`:''}
+          ${!dIn&&!dOut&&!dExp?`<div style="font-size:10px;color:var(--t4);">—</div>`:''}
+        </div>`;
+      }).join('')}
+      </div>
+      <div style="padding:8px 12px;background:var(--s2);border-top:1px solid var(--line2);display:flex;gap:16px;flex-wrap:wrap;font-size:11px;">
+        ${[['MoMo IN',momoIn,true],['Cash IN',cashIn,true],['Fix IN',fixIn,true],['Cred IN',credIn,true],['MoMo OUT',momoOut,false],['Cash OUT',cashOut,false],['Fix OUT',fixOut,false],['Cred OUT',credOut,false],['Expenses',totalExp,false]].map(([l,v,isIn])=>`<span style="color:var(--t3);">${l}: <span class="${isIn?'num-in':'num-out'}">${fmt(v)}</span></span>`).join('')}
+      </div>
+    </div>`;
+  });
+  $('weekly-body').innerHTML=html||`<div class="tc" style="color:var(--t3);padding:40px;">No data</div>`;
+}
+function goToDay(d){selDay=String(d).padStart(2,'0');showView('daily');}
+
+/* ── MONTHLY ── */
+function renderMonthly(){
+  const y=+$('mo-year').value,m=+$('mo-month').value;
+  const tx=txOfMonth(y,m),ex=expOfMonth(y,m),st=stOfMonth(y,m);
+  const momoIn=sumF(tx,'momo_in'),momoOut=sumF(tx,'momo_out');
+  const cashIn=sumF(tx,'cash_in'),cashOut=sumF(tx,'cash_out');
+  const fixIn=sumF(tx,'fix_in'),fixOut=sumF(tx,'fix_out');
+  const credIn=sumF(tx,'cred_in'),credOut=sumF(tx,'cred_out');
+  const totalIn=momoIn+cashIn+fixIn+credIn;
+  const totalExp=sumF(ex,'amount');
+  const totalOut=momoOut+cashOut+fixOut+credOut+totalExp;
+  const balance=totalIn-totalOut;
+  const margin=totalIn>0?((balance/totalIn)*100).toFixed(2):0;
+  const stTotal=st.reduce((s,s2)=>s+(s2.qty||0)*(s2.cost_unit||0),0);
+
+  $('monthly-body').innerHTML=`
+  <div style="background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);overflow:hidden;margin-bottom:16px;">
+    <div style="background:var(--s2);padding:12px 18px;border-bottom:1px solid var(--line2);">
+      <div style="font-size:17px;font-weight:900;letter-spacing:-.02em;">MURUKALI MARKET</div>
+      <div style="font-size:12px;color:var(--t2);margin-top:2px;">MONTH — ${MONTHS[m].toUpperCase()} / ${y} RECAP</div>
+    </div>
+    <div class="g2" style="padding:16px 18px;gap:20px;">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:10px;">CATEGORY / OUT</div>
+        <table><thead><tr><th>Category</th><th class="tr">Total Amount</th></tr></thead><tbody>
+          ${[['Total Expenses',totalExp],['MoMo OUT Total',momoOut],['Cash OUT Total',cashOut],['Cred/DPO out',credOut],['FIX MOMO OUT',fixOut]].map(([l,v])=>`<tr><td>${l}</td><td class="num-out tr">${fmt(v)}</td></tr>`).join('')}
+        </tbody></table>
+        <div style="border-top:1px solid var(--rline);margin-top:8px;padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;">MONEY OUT + EXPENSES</span><span class="num-out" style="font-size:15px;">${fmt(totalOut)} RWF</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:10px;">CATEGORY / IN</div>
+        <table><thead><tr><th>Category</th><th class="tr">Total Amount</th><th class="tr">%</th></tr></thead><tbody>
+          ${[['MoMo IN Total',momoIn],['Cash IN Total',cashIn],['Cred/DPO in',credIn],['FIX MOMO IN',fixIn]].map(([l,v])=>`<tr><td>${l}</td><td class="num-in tr">${fmt(v)}</td><td class="tr" style="color:var(--t2);">${totalIn>0?((v/totalIn)*100).toFixed(0):0}%</td></tr>`).join('')}
+        </tbody></table>
+        <div style="border-top:1px solid var(--gline);margin-top:8px;padding:8px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;">MONEY IN TOTAL</span><span class="num-in" style="font-size:15px;">${fmt(totalIn)} RWF</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--s2);border-top:1px solid var(--line2);padding:14px 18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:13px;font-weight:700;color:#58A6FF;">CLOSING BALANCE / ${MONTHS[m].slice(0,3).toUpperCase()} ${y}</span>
+        <span style="font-size:24px;font-weight:900;font-family:var(--fm);color:${balance>=0?'var(--green)':'var(--red)'};">${fmt(balance)} RWF</span>
+      </div>
+      <div class="g4g">
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:6px;">Business Health</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Profit Margin</span><span style="font-weight:700;color:${+margin>=10?'var(--green)':'var(--gold)'};">${margin}%</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Cash Flow</span><span style="font-weight:700;color:${balance>=0?'var(--green)':'var(--red)'};">${balance>=0?'Positive':'Negative'}</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--purple);margin-bottom:6px;">MoMo Code</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Balance</span><span style="font-family:var(--fm);font-weight:600;">${fmt(momoIn-momoOut)}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Liquidity</span><span style="font-family:var(--fm);font-weight:600;">${fmt(momoIn)}</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:6px;">Cash / Fix</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Cash Bal</span><span style="font-family:var(--fm);font-weight:600;">${fmt(cashIn-cashOut)}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Fix Bal</span><span style="font-family:var(--fm);font-weight:600;">${fmt(fixIn-fixOut)}</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--gold);margin-bottom:6px;">Summary</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Stock Value</span><span class="num-gold">${fmt(stTotal)}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Transactions</span><span style="font-family:var(--fm);">${tx.length}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g2 mb16">
+    <div class="xl-section">
+      <div class="xl-head"><span class="xl-title" style="color:var(--red);">Expenses</span><span class="num-out">${fmt(totalExp)} RWF</span></div>
+      <table><thead><tr><th>Description</th><th>Category</th><th class="tr">RWF</th></tr></thead><tbody>
+        ${ex.map(e=>`<tr><td>${e.description||'—'}</td><td style="color:var(--t2);">${e.category}</td><td class="num-out tr">${fmt(e.amount)}</td></tr>`).join('')}
+        ${ex.length===0?'<tr><td colspan="3" class="tc" style="color:var(--t3);padding:12px;">No expenses</td></tr>':''}
+        <tr style="background:var(--s2);font-weight:700;"><td colspan="2">Total EXP</td><td class="num-out tr">${fmt(totalExp)}</td></tr>
+      </tbody></table>
+    </div>
+    <div class="xl-section">
+      <div class="xl-head"><span class="xl-title" style="color:var(--gold);">Stock IN</span><span class="num-gold">${fmt(stTotal)} RWF</span></div>
+      <table><thead><tr><th>Item</th><th>Date</th><th>Qty</th><th class="tr">Cost</th><th class="tr">Value</th></tr></thead><tbody>
+        ${st.map(s=>`<tr><td style="font-weight:500;">${s.item_name}</td><td style="font-size:11px;color:var(--t3);">${s.date}</td><td>${s.qty}</td><td class="tr">${fmt(s.cost_unit)}</td><td class="num-gold tr">${fmt(s.qty*s.cost_unit)}</td></tr>`).join('')}
+        ${st.length===0?'<tr><td colspan="5" class="tc" style="color:var(--t3);padding:12px;">No stock</td></tr>':''}
+        <tr style="background:var(--s2);font-weight:700;"><td colspan="4">Total</td><td class="num-gold tr">${fmt(stTotal)}</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="xl-section">
+    <div class="xl-head"><span class="xl-title" style="color:#58A6FF;">All Transactions — ${MONTHS[m]} ${y}</span><span style="font-size:11px;color:var(--t2);">${tx.length} records</span></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>C.ID</th><th>C.NAMES</th><th>DATE</th><th style="color:var(--red);">MoMo OUT</th><th style="color:var(--red);">Cred OUT</th><th style="color:var(--red);">Fix OUT</th><th style="color:var(--red);">Cash OUT</th><th style="color:var(--green);">MoMo IN</th><th style="color:var(--green);">Cred IN</th><th style="color:var(--green);">Fix IN</th><th style="color:var(--green);">Cash IN</th></tr></thead>
+      <tbody>
+      ${tx.map(t=>`<tr>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--t2);">${t.client_id||'—'}</td>
+        <td style="font-weight:500;">${t.client_name||'—'}</td>
+        <td style="font-size:11px;color:var(--t3);">${t.date}</td>
+        <td class="num-out tr">${t.momo_out>0?fmt(t.momo_out):''}</td>
+        <td class="num-out tr">${t.cred_out>0?fmt(t.cred_out):''}</td>
+        <td class="num-out tr">${t.fix_out>0?fmt(t.fix_out):''}</td>
+        <td class="num-out tr">${t.cash_out>0?fmt(t.cash_out):''}</td>
+        <td class="num-in tr">${t.momo_in>0?fmt(t.momo_in):''}</td>
+        <td class="num-in tr">${t.cred_in>0?fmt(t.cred_in):''}</td>
+        <td class="num-in tr">${t.fix_in>0?fmt(t.fix_in):''}</td>
+        <td class="num-in tr">${t.cash_in>0?fmt(t.cash_in):''}</td>
+      </tr>`).join('')}
+      <tr style="background:var(--s2);font-weight:700;">
+        <td colspan="3">TOTALS</td>
+        <td class="num-out tr">${fmt(momoOut)}</td><td class="num-out tr">${fmt(credOut)}</td><td class="num-out tr">${fmt(fixOut)}</td><td class="num-out tr">${fmt(cashOut)}</td>
+        <td class="num-in tr">${fmt(momoIn)}</td><td class="num-in tr">${fmt(credIn)}</td><td class="num-in tr">${fmt(fixIn)}</td><td class="num-in tr">${fmt(cashIn)}</td>
+      </tr>
+      </tbody>
+    </table></div>
+  </div>`;
+}
+
+/* ── PRINT / PDF ── */
+function printDailySheet(){
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const tx=txOfDay(y,m,d),ex=expOfDay(y,m,d),st=stOfDay(y,m,d),ob=obOfDay(y,m,d),fund=fundOfDay(y,m,d),liq=liqOfDay(y,m,d);
+  const momoOut=sumF(tx,'momo_out'),momoIn=sumF(tx,'momo_in'),cashOut=sumF(tx,'cash_out'),cashIn=sumF(tx,'cash_in'),fixOut=sumF(tx,'fix_out'),fixIn=sumF(tx,'fix_in'),credOut=sumF(tx,'cred_out'),credIn=sumF(tx,'cred_in');
+  const totalIn=momoIn+cashIn+fixIn+credIn,totalExp=sumF(ex,'amount'),totalOut=momoOut+cashOut+fixOut+credOut+totalExp,balance=totalIn-totalOut;
+  const dow=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(y,m,d).getDay()];
+  const expMomoOut=ex.filter(e=>e.pay_method==='momo_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expCashOut=ex.filter(e=>e.pay_method==='cash_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expFixOut=ex.filter(e=>e.pay_method==='fix_out').reduce((s,e)=>s+(+e.amount||0),0);
+  let fundMomoDelta=0,fundCashDelta=0,fundFixDelta=0;
+  fund.forEach(f=>{
+    const amt=+f.amount||0;
+    if(f.from_acct==='momo')fundMomoDelta-=amt; if(f.from_acct==='cash')fundCashDelta-=amt; if(f.from_acct==='fix')fundFixDelta-=amt;
+    if(f.to_acct==='momo')fundMomoDelta+=amt; if(f.to_acct==='cash')fundCashDelta+=amt; if(f.to_acct==='fix')fundFixDelta+=amt;
+  });
+  const obMomo=ob?.momo||0,obCash=ob?.cash||0,obFix=ob?.fix_momo||0;
+  const momoBal=obMomo+momoIn-momoOut-expMomoOut+fundMomoDelta;
+  const cashBal=obCash+cashIn-cashOut-expCashOut+fundCashDelta;
+  const fixBal=obFix+fixIn-fixOut-expFixOut+fundFixDelta;
+  const hasLiq=!!liq;
+  const liqMomo=liq?+liq.momo||0:0,liqCash=liq?+liq.cash||0:0,liqFix=liq?+liq.fix_momo||0:0;
+  const feeMomo=momoBal-liqMomo,feeCash=cashBal-liqCash,feeFix=fixBal-liqFix;
+  const css=`body{font-family:Arial,sans-serif;font-size:10px;color:#111;margin:12px;}h1{font-size:14px;color:#0B82E6;font-weight:900;margin:0 0 2px;}h2{font-size:10px;font-weight:700;color:#0552A0;margin:10px 0 3px;border-bottom:1.5px solid #3B9FF0;padding-bottom:2px;}table{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:8px;}th{background:#EFF6FF;color:#1e3a8a;font-weight:700;padding:3px 5px;border:1px solid #BFDBFE;text-align:left;}td{padding:3px 5px;border:1px solid #DBEAFE;}.in{color:#15803d;font-weight:700;text-align:right;}.out{color:#dc2626;font-weight:700;text-align:right;}.tr{text-align:right;}.tot td{background:#EFF6FF;font-weight:800;}.closing{background:#1e3a8a;color:#fff;padding:8px 12px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;margin:8px 0;}.bal{font-size:16px;font-weight:900;}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0;}.box{background:#f0f9ff;border:1px solid #BFDBFE;border-radius:4px;padding:7px;}.box-lbl{font-size:8px;color:#666;text-transform:uppercase;}.box-val{font-size:12px;font-weight:800;color:#0552A0;}`;
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Daily Sheet — ${dk}</title><style>${css}</style></head><body>
+    <h1>MURUKALI MARKET — Daily Sheet</h1>
+    <p style="color:#555;margin:0 0 8px;">${dow}, ${d} ${MONTHS[m]} ${y}</p>
+    <h2>CASH IN SOURCE — Opening Balance</h2>
+    <table><thead><tr><th>Source</th><th>CREDIT/DPO</th><th>Fix Momo</th><th>MOMO IN</th><th>CASH IN</th></tr></thead><tbody>
+      <tr><td>Momo/Capital</td><td class="tr">—</td><td class="tr">—</td><td class="in">${ob?.momo>0?fmt(ob.momo):'—'}</td><td class="tr">—</td></tr>
+      <tr><td>Cash/Capital</td><td class="tr">—</td><td class="tr">—</td><td class="tr">—</td><td class="in">${ob?.cash>0?fmt(ob.cash):'—'}</td></tr>
+      <tr><td>Momo Fix</td><td class="tr">—</td><td class="in">${ob?.fix_momo>0?fmt(ob.fix_momo):'—'}</td><td class="tr">—</td><td class="tr">—</td></tr>
+    </tbody></table>
+    <h2>TRANSACTIONS</h2>
+    <table><thead><tr><th>C.ID</th><th>C.NAMES</th><th>MoMo OUT</th><th>Cred OUT</th><th>Fix OUT</th><th>Cash OUT</th><th>MoMo IN</th><th>Cred IN</th><th>Fix IN</th><th>Cash IN</th><th>Notes</th></tr></thead><tbody>
+    ${tx.map(t=>`<tr><td>${t.client_id||''}</td><td>${t.client_name||''}</td><td class="out">${t.momo_out>0?fmt(t.momo_out):''}</td><td class="out">${t.cred_out>0?fmt(t.cred_out):''}</td><td class="out">${t.fix_out>0?fmt(t.fix_out):''}</td><td class="out">${t.cash_out>0?fmt(t.cash_out):''}</td><td class="in">${t.momo_in>0?fmt(t.momo_in):''}</td><td class="in">${t.cred_in>0?fmt(t.cred_in):''}</td><td class="in">${t.fix_in>0?fmt(t.fix_in):''}</td><td class="in">${t.cash_in>0?fmt(t.cash_in):''}</td><td>${t.notes||''}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="2">FUNDS</td><td class="out">${fmt(momoOut)}</td><td class="out">${fmt(credOut)}</td><td class="out">${fmt(fixOut)}</td><td class="out">${fmt(cashOut)}</td><td class="in">${fmt(momoIn)}</td><td class="in">${fmt(credIn)}</td><td class="in">${fmt(fixIn)}</td><td class="in">${fmt(cashIn)}</td><td></td></tr>
+    </tbody></table>
+    <h2>EXPENSES</h2>
+    <table><thead><tr><th>Description</th><th>Category</th><th class="tr">Total (RWF)</th></tr></thead><tbody>
+    ${ex.map(e=>`<tr><td>${e.description||''}</td><td>${e.category}</td><td class="out">${fmt(e.amount)}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="2">Total EXP</td><td class="out">${fmt(totalExp)}</td></tr>
+    </tbody></table>
+    <h2>STOCK IN</h2>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Cost/Unit</th><th>No.Sold</th><th>Remaining</th><th class="tr">COGS</th><th class="tr">Stock Value</th></tr></thead><tbody>
+    ${st.map(s=>`<tr><td>${s.item_name}</td><td>${s.qty}</td><td class="tr">${fmt(s.cost_unit)}</td><td class="tr">${s.no_sold||0}</td><td class="tr">${s.remaining||0}</td><td class="out">${fmt((s.no_sold||0)*(s.cost_unit||0))}</td><td class="tr">${fmt(s.qty*s.cost_unit)}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="grid">
+      <div class="box"><div class="box-lbl">MoMo IN</div><div class="box-val" style="color:#6d28d9;">${fmt(momoIn)}</div></div>
+      <div class="box"><div class="box-lbl">Cash IN</div><div class="box-val" style="color:#15803d;">${fmt(cashIn)}</div></div>
+      <div class="box"><div class="box-lbl">Total OUT+Exp</div><div class="box-val" style="color:#dc2626;">${fmt(totalOut)}</div></div>
+      <div class="box"><div class="box-lbl">MoMo Balance</div><div class="box-val">${fmt(momoBal)}</div></div>
+      <div class="box"><div class="box-lbl">Fix MoMo Balance</div><div class="box-val" style="color:#0e7490;">${fmt(fixBal)}</div></div>
+      <div class="box"><div class="box-lbl">Cred/DPO IN</div><div class="box-val" style="color:#1d4ed8;">${fmt(credIn)}</div></div>
+    </div>
+    <h2>BALANCES & LIQUIDITY CHECK</h2>
+    <table><thead><tr><th>Account</th><th class="tr">Balance</th><th class="tr">Liquidity</th><th class="tr">Fees/Charge</th></tr></thead><tbody>
+      <tr><td>MoMo Code</td><td class="tr">${fmt(momoBal)}</td><td class="tr">${hasLiq?fmt(liqMomo):'—'}</td><td class="tr">${hasLiq?fmt(feeMomo):'—'}</td></tr>
+      <tr><td>CASH</td><td class="tr">${fmt(cashBal)}</td><td class="tr">${hasLiq?fmt(liqCash):'—'}</td><td class="tr">${hasLiq?fmt(feeCash):'—'}</td></tr>
+      <tr><td>Fix MoMo</td><td class="tr">${fmt(fixBal)}</td><td class="tr">${hasLiq?fmt(liqFix):'—'}</td><td class="tr">${hasLiq?fmt(feeFix):'—'}</td></tr>
+    </tbody></table>
+    <div class="closing"><div><div style="font-size:9px;">CLOSING BALANCE — ${dow} ${d} ${MONTHS[m].slice(0,3)} ${y}</div></div><div class="bal" style="color:${balance>=0?'#86efac':'#fca5a5'};">${fmt(balance)} RWF</div></div>
+  </body></html>`);
+  win.document.close();setTimeout(()=>win.print(),400);
+}
+
+async function exportDailyPDF(){
+  const{jsPDF}=window.jspdf;
+  const y=+$('daily-year').value,m=+$('daily-month').value,d=+selDay;
+  const dk=dateKey(y,m,d);
+  const tx=txOfDay(y,m,d),ex=expOfDay(y,m,d);
+  const momoOut=sumF(tx,'momo_out'),momoIn=sumF(tx,'momo_in'),cashOut=sumF(tx,'cash_out'),cashIn=sumF(tx,'cash_in'),fixOut=sumF(tx,'fix_out'),fixIn=sumF(tx,'fix_in'),credOut=sumF(tx,'cred_out'),credIn=sumF(tx,'cred_in');
+  const totalIn=momoIn+cashIn+fixIn+credIn,totalExp=sumF(ex,'amount'),totalOut=momoOut+cashOut+fixOut+credOut+totalExp,balance=totalIn-totalOut;
+  const dow=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(y,m,d).getDay()];
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFillColor(6,10,16);doc.rect(0,0,297,210,'F');
+  doc.setTextColor(59,159,240);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('MURUKALI MARKET — Daily Sheet',14,13);
+  doc.setFontSize(9);doc.setTextColor(139,148,158);doc.text(`${dow}, ${d} ${MONTHS[m]} ${y}  |  Generated: ${new Date().toLocaleDateString()}`,14,20);
+  doc.autoTable({startY:25,head:[['C.ID','C.NAMES','MoMo OUT','Cred OUT','Fix OUT','Cash OUT','MoMo IN','Cred IN','Fix IN','Cash IN','Notes']],body:[...tx.map(t=>[t.client_id||'',t.client_name||'',t.momo_out>0?fmt(t.momo_out):'',t.cred_out>0?fmt(t.cred_out):'',t.fix_out>0?fmt(t.fix_out):'',t.cash_out>0?fmt(t.cash_out):'',t.momo_in>0?fmt(t.momo_in):'',t.cred_in>0?fmt(t.cred_in):'',t.fix_in>0?fmt(t.fix_in):'',t.cash_in>0?fmt(t.cash_in):'',t.notes||'']),['TOTALS','',fmt(momoOut),fmt(credOut),fmt(fixOut),fmt(cashOut),fmt(momoIn),fmt(credIn),fmt(fixIn),fmt(cashIn),'']],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[59,159,240],fontStyle:'bold'},margin:{left:14,right:14}});
+  const bY=doc.lastAutoTable.finalY+6;
+  doc.setFillColor(22,27,34);doc.rect(14,bY,269,14,'F');
+  doc.setTextColor(88,166,255);doc.setFontSize(9);doc.text(`CLOSING BALANCE — ${dow} ${d} ${MONTHS[m]} ${y}`,18,bY+6);
+  doc.setTextColor(balance>=0?63:248,balance>=0?185:81,balance>=0?80:73);doc.setFontSize(12);doc.text(`${fmt(balance)} RWF`,18,bY+13);
+  doc.save(`murukali_daily_${dk}.pdf`);toast('PDF exported ✓');
+}
+
+function printWeekly(){
+  const y=+$('wk-year').value,m=+$('wk-month').value,weeks=getWeeks(y,m);
+  const css=`body{font-family:Arial,sans-serif;font-size:10px;color:#111;margin:12px;}h1{font-size:14px;color:#0B82E6;}h2{font-size:10px;font-weight:700;color:#0552A0;margin:10px 0 3px;border-bottom:1.5px solid #3B9FF0;padding-bottom:2px;}table{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:8px;}th{background:#EFF6FF;color:#1e3a8a;font-weight:700;padding:3px 5px;border:1px solid #BFDBFE;text-align:left;}td{padding:3px 5px;border:1px solid #DBEAFE;}.in{color:#15803d;font-weight:700;}.out{color:#dc2626;font-weight:700;}.tr{text-align:right;}.tot td{background:#EFF6FF;font-weight:800;}`;
+  let body='';
+  weeks.forEach((wkDays,wi)=>{
+    const allTx=[],allEx=[];wkDays.forEach(d=>{allTx.push(...txOfDay(y,m,d));allEx.push(...expOfDay(y,m,d));});
+    const totalIn=sumF(allTx,'momo_in')+sumF(allTx,'cash_in')+sumF(allTx,'fix_in')+sumF(allTx,'cred_in');
+    const totalOut=sumF(allTx,'momo_out')+sumF(allTx,'cash_out')+sumF(allTx,'fix_out')+sumF(allTx,'cred_out')+sumF(allEx,'amount');
+    body+=`<h2>Week ${wi+1} — IN: ${fmt(totalIn)} | OUT: ${fmt(totalOut)} | BAL: ${fmt(totalIn-totalOut)}</h2>
+    <table><thead><tr><th>Date</th><th>C.ID</th><th>Client</th><th>MoMo OUT</th><th>Cash OUT</th><th>MoMo IN</th><th>Cash IN</th><th>Cred IN</th><th>Fix IN</th></tr></thead><tbody>
+    ${allTx.map(t=>`<tr><td>${t.date}</td><td>${t.client_id||''}</td><td>${t.client_name||''}</td><td class="out tr">${t.momo_out>0?fmt(t.momo_out):''}</td><td class="out tr">${t.cash_out>0?fmt(t.cash_out):''}</td><td class="in tr">${t.momo_in>0?fmt(t.momo_in):''}</td><td class="in tr">${t.cash_in>0?fmt(t.cash_in):''}</td><td class="in tr">${t.cred_in>0?fmt(t.cred_in):''}</td><td class="in tr">${t.fix_in>0?fmt(t.fix_in):''}</td></tr>`).join('')}
+    </tbody></table>`;
+  });
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Weekly — ${MONTHS[m]} ${y}</title><style>${css}</style></head><body><h1>Murukali Market — Weekly Report — ${MONTHS[m]} ${y}</h1>${body}</body></html>`);
+  win.document.close();setTimeout(()=>win.print(),400);
+}
+
+async function exportWeeklyPDF(){
+  const{jsPDF}=window.jspdf;
+  const y=+$('wk-year').value,m=+$('wk-month').value,weeks=getWeeks(y,m);
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFillColor(6,10,16);doc.rect(0,0,297,210,'F');
+  doc.setTextColor(59,159,240);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('MURUKALI MARKET — Weekly Report',14,13);
+  doc.setFontSize(9);doc.setTextColor(139,148,158);doc.text(`${MONTHS[m]} ${y}  |  Generated: ${new Date().toLocaleDateString()}`,14,20);
+  let y2=26;
+  weeks.forEach((wkDays,wi)=>{
+    const allTx=[],allEx=[];wkDays.forEach(d=>{allTx.push(...txOfDay(y,m,d));allEx.push(...expOfDay(y,m,d));});
+    const totalIn=sumF(allTx,'momo_in')+sumF(allTx,'cash_in')+sumF(allTx,'fix_in')+sumF(allTx,'cred_in');
+    const totalOut=sumF(allTx,'momo_out')+sumF(allTx,'cash_out')+sumF(allTx,'fix_out')+sumF(allTx,'cred_out')+sumF(allEx,'amount');
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(253,186,116);
+    doc.text(`Week ${wi+1}  —  IN: ${fmt(totalIn)}  |  OUT: ${fmt(totalOut)}  |  BAL: ${fmt(totalIn-totalOut)}`,14,y2);y2+=4;
+    doc.autoTable({startY:y2,head:[['Date','C.ID','Client','MoMo OUT','Cash OUT','Cred OUT','MoMo IN','Cash IN','Fix IN','Cred IN']],body:allTx.map(t=>[t.date,t.client_id||'',t.client_name||'',t.momo_out>0?fmt(t.momo_out):'',t.cash_out>0?fmt(t.cash_out):'',t.cred_out>0?fmt(t.cred_out):'',t.momo_in>0?fmt(t.momo_in):'',t.cash_in>0?fmt(t.cash_in):'',t.fix_in>0?fmt(t.fix_in):'',t.cred_in>0?fmt(t.cred_in):'']),styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:7.5},headStyles:{fillColor:[22,27,34],textColor:[59,159,240],fontStyle:'bold'},margin:{left:14,right:14}});
+    y2=doc.lastAutoTable.finalY+8;
+    if(y2>185&&wi<weeks.length-1){doc.addPage();doc.setFillColor(6,10,16);doc.rect(0,0,297,210,'F');y2=16;}
+  });
+  doc.save(`murukali_weekly_${MONTHS[m]}_${y}.pdf`);toast('Weekly PDF exported ✓');
+}
+
+function printMonthly(){
+  const y=+$('mo-year').value,m=+$('mo-month').value;
+  const tx=txOfMonth(y,m),ex=expOfMonth(y,m);
+  const momoIn=sumF(tx,'momo_in'),momoOut=sumF(tx,'momo_out'),cashIn=sumF(tx,'cash_in'),cashOut=sumF(tx,'cash_out'),fixIn=sumF(tx,'fix_in'),fixOut=sumF(tx,'fix_out'),credIn=sumF(tx,'cred_in'),credOut=sumF(tx,'cred_out');
+  const totalIn=momoIn+cashIn+fixIn+credIn,totalExp=sumF(ex,'amount'),totalOut=momoOut+cashOut+fixOut+credOut+totalExp,balance=totalIn-totalOut,margin=totalIn>0?((balance/totalIn)*100).toFixed(2):0;
+  const css=`body{font-family:Arial,sans-serif;font-size:11px;color:#111;margin:15px;}h1{font-size:18px;color:#0B82E6;font-weight:900;margin:0;}h2{font-size:11px;font-weight:700;color:#0552A0;margin:12px 0 4px;border-bottom:2px solid #3B9FF0;padding-bottom:2px;}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:10px;}th{background:#EFF6FF;color:#1e3a8a;font-weight:700;padding:4px 6px;border:1px solid #BFDBFE;text-align:left;}td{padding:4px 6px;border:1px solid #DBEAFE;}.in{color:#15803d;font-weight:700;text-align:right;}.out{color:#dc2626;font-weight:700;text-align:right;}.tr{text-align:right;}.tot td{background:#EFF6FF;font-weight:800;}.section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}.closing{background:#1e3a8a;color:#fff;padding:12px;border-radius:6px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;}.bal{font-size:18px;font-weight:900;}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}.mc{background:#f0f9ff;border:1px solid #BFDBFE;border-radius:5px;padding:8px;}.mc-lbl{font-size:9px;color:#666;text-transform:uppercase;}.mc-val{font-size:13px;font-weight:800;color:#0552A0;margin-top:2px;}`;
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Monthly Recap — ${MONTHS[m]} ${y}</title><style>${css}</style></head><body>
+    <h1>MURUKALI MARKET</h1><p style="color:#555;margin:2px 0 10px;">MONTH — ${MONTHS[m].toUpperCase()} / ${y} RECAP · Generated: ${new Date().toLocaleDateString()}</p>
+    <div class="section">
+      <div><h2>CATEGORY / OUT</h2><table><thead><tr><th>Category</th><th class="tr">Total (RWF)</th></tr></thead><tbody>
+        <tr><td>Total Expenses</td><td class="out">${fmt(totalExp)}</td></tr><tr><td>MoMo OUT</td><td class="out">${fmt(momoOut)}</td></tr><tr><td>Cash OUT</td><td class="out">${fmt(cashOut)}</td></tr><tr><td>Cred/DPO out</td><td class="out">${fmt(credOut)}</td></tr><tr><td>FIX MOMO OUT</td><td class="out">${fmt(fixOut)}</td></tr>
+        <tr class="tot"><td>MONEY OUT+EXP</td><td class="out">${fmt(totalOut)}</td></tr></tbody></table></div>
+      <div><h2>CATEGORY / IN</h2><table><thead><tr><th>Category</th><th class="tr">Total (RWF)</th><th class="tr">%</th></tr></thead><tbody>
+        <tr><td>MoMo IN</td><td class="in">${fmt(momoIn)}</td><td class="tr">${totalIn>0?((momoIn/totalIn)*100).toFixed(0):0}%</td></tr><tr><td>Cash IN</td><td class="in">${fmt(cashIn)}</td><td class="tr">${totalIn>0?((cashIn/totalIn)*100).toFixed(0):0}%</td></tr><tr><td>Cred/DPO in</td><td class="in">${fmt(credIn)}</td><td class="tr">${totalIn>0?((credIn/totalIn)*100).toFixed(0):0}%</td></tr><tr><td>FIX MOMO IN</td><td class="in">${fmt(fixIn)}</td><td class="tr">${totalIn>0?((fixIn/totalIn)*100).toFixed(0):0}%</td></tr>
+        <tr class="tot"><td>MONEY IN TOTAL</td><td class="in">${fmt(totalIn)}</td><td class="tr">100%</td></tr></tbody></table></div>
+    </div>
+    <div class="closing"><div>CLOSING BALANCE / ${MONTHS[m].slice(0,3).toUpperCase()} ${y}</div><div class="bal">${fmt(balance)} RWF</div></div>
+    <div class="metrics">
+      <div class="mc"><div class="mc-lbl">Profit Margin</div><div class="mc-val" style="color:${+margin>=10?'#15803d':'#b45309'};">${margin}%</div></div>
+      <div class="mc"><div class="mc-lbl">Cash Flow</div><div class="mc-val" style="color:${balance>=0?'#15803d':'#dc2626'};">${balance>=0?'Positive':'Negative'}</div></div>
+      <div class="mc"><div class="mc-lbl">MoMo Balance</div><div class="mc-val">${fmt(momoIn-momoOut)}</div></div>
+      <div class="mc"><div class="mc-lbl">Cash Balance</div><div class="mc-val">${fmt(cashIn-cashOut)}</div></div>
+    </div>
+    <h2>EXPENSES</h2><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="tr">Amount</th></tr></thead><tbody>
+    ${ex.map(e=>`<tr><td>${e.date}</td><td>${e.description||'—'}</td><td>${e.category}</td><td class="out">${fmt(e.amount)}</td></tr>`).join('')}
+    <tr class="tot"><td colspan="3">Total EXP</td><td class="out">${fmt(totalExp)}</td></tr></tbody></table>
+  </body></html>`);
+  win.document.close();setTimeout(()=>win.print(),400);
+}
+
+async function exportPDF(){
+  const{jsPDF}=window.jspdf;
+  const y=+$('mo-year').value,m=+$('mo-month').value;
+  const tx=txOfMonth(y,m),ex=expOfMonth(y,m);
+  const momoIn=sumF(tx,'momo_in'),momoOut=sumF(tx,'momo_out'),cashIn=sumF(tx,'cash_in'),cashOut=sumF(tx,'cash_out'),fixIn=sumF(tx,'fix_in'),fixOut=sumF(tx,'fix_out'),credIn=sumF(tx,'cred_in'),credOut=sumF(tx,'cred_out');
+  const totalIn=momoIn+cashIn+fixIn+credIn,totalExp=sumF(ex,'amount'),totalOut=momoOut+cashOut+fixOut+credOut+totalExp,balance=totalIn-totalOut,margin=totalIn>0?((balance/totalIn)*100).toFixed(2):0;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  doc.setFillColor(6,10,16);doc.rect(0,0,210,297,'F');
+  doc.setTextColor(59,159,240);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('MURUKALI MARKET',14,16);
+  doc.setFontSize(9);doc.setTextColor(139,148,158);doc.text(`MONTH — ${MONTHS[m].toUpperCase()} / ${y} RECAP  |  Generated: ${new Date().toLocaleDateString()}`,14,23);
+  let y2=30;
+  doc.autoTable({startY:y2,head:[['CATEGORY OUT','Amount (RWF)']],body:[['Total Expenses',fmt(totalExp)],['MoMo OUT',fmt(momoOut)],['Cash OUT',fmt(cashOut)],['Cred/DPO out',fmt(credOut)],['Fix Momo OUT',fmt(fixOut)],['MONEY OUT+EXP',fmt(totalOut)]],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[248,81,73],fontStyle:'bold'},margin:{left:14,right:110}});
+  doc.autoTable({startY:y2,head:[['CATEGORY IN','Amount (RWF)','%']],body:[['MoMo IN',fmt(momoIn),`${totalIn>0?((momoIn/totalIn)*100).toFixed(0):0}%`],['Cash IN',fmt(cashIn),`${totalIn>0?((cashIn/totalIn)*100).toFixed(0):0}%`],['Cred/DPO in',fmt(credIn),`${totalIn>0?((credIn/totalIn)*100).toFixed(0):0}%`],['Fix Momo IN',fmt(fixIn),`${totalIn>0?((fixIn/totalIn)*100).toFixed(0):0}%`],['MONEY IN TOTAL',fmt(totalIn),'100%']],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[63,185,80],fontStyle:'bold'},margin:{left:110,right:14}});
+  const bY=doc.lastAutoTable.finalY+8;
+  doc.setFillColor(22,27,34);doc.rect(14,bY,182,16,'F');
+  doc.setTextColor(88,166,255);doc.setFontSize(10);doc.text(`CLOSING BALANCE / ${MONTHS[m].slice(0,3).toUpperCase()} ${y}`,18,bY+6);
+  doc.setTextColor(balance>=0?63:248,balance>=0?185:81,balance>=0?80:73);doc.setFontSize(13);doc.text(`${fmt(balance)} RWF`,18,bY+13);
+  doc.autoTable({startY:bY+20,head:[['Metric','Value','Status']],body:[['Profit Margin',`${margin}%`,+margin>=10?'High':'Low'],['Cash Flow',balance>=0?'Positive':'Negative',balance>=0?'Healthy':'Alert'],['MoMo Balance',`${fmt(momoIn-momoOut)} RWF`,'—'],['Cash Balance',`${fmt(cashIn-cashOut)} RWF`,'—']],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[59,159,240],fontStyle:'bold'},margin:{left:14,right:14}});
+  doc.save(`murukali_${MONTHS[m]}_${y}_recap.pdf`);toast('PDF exported ✓');
+}
+
+/* ── BALANCE SHEET ── */
+function balanceSheetData(y,m){
+  const endKey=dateKey(y,m,daysInMonth(y,m));
+  const txC=transactions.filter(t=>t.date<=endKey);
+  const exC=expenses.filter(e=>e.date<=endKey);
+  const stC=stockItems.filter(s=>s.date<=endKey);
+  const fnC=fundMovements.filter(f=>f.date<=endKey);
+  const obAll=openingBalances.filter(o=>o.date<=endKey).sort((a,b)=>a.date<b.date?-1:1);
+  const ob=obAll[0]||null;
+
+  const momoIn=sumF(txC,'momo_in'),momoOut=sumF(txC,'momo_out');
+  const cashIn=sumF(txC,'cash_in'),cashOut=sumF(txC,'cash_out');
+  const fixIn=sumF(txC,'fix_in'),fixOut=sumF(txC,'fix_out');
+  const credIn=sumF(txC,'cred_in'),credOut=sumF(txC,'cred_out');
+  const totalExp=sumF(exC,'amount');
+  const expMomo=exC.filter(e=>e.pay_method==='momo_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expCash=exC.filter(e=>e.pay_method==='cash_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expFix=exC.filter(e=>e.pay_method==='fix_out').reduce((s,e)=>s+(+e.amount||0),0);
+  const expCred=exC.filter(e=>e.pay_method==='cred_out').reduce((s,e)=>s+(+e.amount||0),0);
+
+  const fundDelta=acc=>fnC.filter(f=>f.to_acct===acc).reduce((s,f)=>s+(+f.amount||0),0)-fnC.filter(f=>f.from_acct===acc).reduce((s,f)=>s+(+f.amount||0),0);
+
+  const obMomo=ob?.momo||0,obCash=ob?.cash||0,obFix=ob?.fix_momo||0,obCred=ob?.cred_dpo||0;
+
+  const momoBal=obMomo+momoIn-momoOut-expMomo+fundDelta('momo');
+  const cashBal=obCash+cashIn-cashOut-expCash+fundDelta('cash');
+  const fixBal=obFix+fixIn-fixOut-expFix+fundDelta('fix');
+  const credBal=obCred+credIn-credOut-expCred+fundDelta('cred');
+
+  const stockValue=stC.reduce((s,x)=>s+(x.qty||0)*(x.cost_unit||0),0);
+  const stockSold=stC.reduce((s,x)=>s+(x.no_sold||0)*(x.cost_unit||0),0);
+  const stockOnHand=stockValue-stockSold;
+
+  const totalIn=momoIn+cashIn+fixIn+credIn;
+  const totalOut=momoOut+cashOut+fixOut+credOut+totalExp;
+  const netProfit=totalIn-totalOut;
+  const margin=totalIn>0?((netProfit/totalIn)*100):0;
+
+  const liquidAssets=momoBal+cashBal+fixBal;
+  const receivables=credBal>0?credBal:0;
+  const totalAssets=liquidAssets+receivables+stockOnHand;
+
+  const payables=credBal<0?-credBal:0;
+  const totalLiabilities=payables;
+
+  const ownersEquity=totalAssets-totalLiabilities;
+  const startingCapital=obMomo+obCash+obFix+obCred;
+  const retainedEarnings=ownersEquity-startingCapital;
+  const roa=totalAssets>0?(netProfit/totalAssets*100):0;
+  const currentRatio=totalLiabilities>0?(liquidAssets/totalLiabilities):null;
+
+  return{y,m,momoBal,cashBal,fixBal,credBal,liquidAssets,receivables,stockOnHand,totalAssets,
+    payables,totalLiabilities,ownersEquity,startingCapital,retainedEarnings,
+    totalIn,totalOut,netProfit,margin,roa,currentRatio,
+    txCount:txC.length,expCount:exC.length,stCount:stC.length,fnCount:fnC.length};
+}
+
+function bsRow(label,value,opts={}){
+  const color=opts.color||'var(--text)';
+  const bold=opts.bold?'font-weight:700;':'';
+  const sub=opts.sub?`<div style="font-size:9.5px;color:var(--t3);">${opts.sub}</div>`:'';
+  return `<div class="sum-row" style="${opts.border?'border-top:1px solid var(--line2);padding-top:6px;margin-top:4px;':''}">
+    <span style="font-size:12px;color:var(--t2);${bold}">${label}</span>
+    <div style="text-align:right;"><span style="font-family:var(--fm);font-weight:700;${bold}color:${color};">${fmt(value)}</span>${sub}</div>
+  </div>`;
+}
+
+function renderBalanceSheet(){
+  const y=+$('bs-year').value,m=+$('bs-month').value;
+  const d=balanceSheetData(y,m);
+  const healthColor=d.netProfit>=0?'var(--green)':'var(--red)';
+  const ratioDisplay = d.currentRatio===null ? 'No liabilities'
+    : d.currentRatio>100 ? 'Very strong (liabilities negligible)'
+    : d.currentRatio.toFixed(2);
+  const ratioColor=d.currentRatio===null||d.currentRatio>100?'var(--green)':(d.currentRatio>=1.5?'var(--green)':d.currentRatio>=1?'var(--gold)':'var(--red)');
+  const checkSum=d.totalLiabilities+d.ownersEquity;
+  const checksOut=Math.abs(checkSum-d.totalAssets)<1;
+
+  $('balance-body').innerHTML=`
+  <div style="background:var(--s1);border:1px solid var(--line2);border-radius:var(--r12);overflow:hidden;margin-bottom:16px;">
+    <div style="background:var(--s2);padding:12px 18px;border-bottom:1px solid var(--line2);">
+      <div style="font-size:17px;font-weight:900;letter-spacing:-.02em;">MURUKALI MARKET</div>
+      <div style="font-size:12px;color:var(--t2);margin-top:2px;">BALANCE SHEET — AS OF END OF ${MONTHS[m].toUpperCase()} ${y}</div>
+    </div>
+
+    <div class="g4g" style="padding:16px 18px 6px;">
+      <div class="stat blue"><div class="stat-lbl">Total Assets</div><div class="stat-val" style="color:#58A6FF;">${fmt(d.totalAssets)}</div></div>
+      <div class="stat red"><div class="stat-lbl">Total Liabilities</div><div class="stat-val" style="color:var(--red);">${fmt(d.totalLiabilities)}</div></div>
+      <div class="stat green"><div class="stat-lbl">Owner's Equity</div><div class="stat-val" style="color:var(--green);">${fmt(d.ownersEquity)}</div></div>
+      <div class="stat ${d.netProfit>=0?'green':'red'}"><div class="stat-lbl">Net Profit (cumulative)</div><div class="stat-val" style="color:${healthColor};">${fmt(d.netProfit)}</div></div>
+    </div>
+
+    <div style="margin:0 18px 16px;padding:10px 14px;background:var(--s2);border:1px solid var(--line2);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--fm);font-size:13px;">
+      <span style="color:#58A6FF;font-weight:700;">${fmt(d.totalAssets)}</span><span style="color:var(--t3);">(Assets)</span>
+      <span style="color:var(--t3);">=</span>
+      <span style="color:var(--red);font-weight:700;">${fmt(d.totalLiabilities)}</span><span style="color:var(--t3);">(Liabilities)</span>
+      <span style="color:var(--t3);">+</span>
+      <span style="color:var(--green);font-weight:700;">${fmt(d.ownersEquity)}</span><span style="color:var(--t3);">(Equity)</span>
+      <span style="margin-left:8px;font-size:11px;font-weight:700;color:${checksOut?'var(--green)':'var(--red)'};">${checksOut?'✓ balanced':'✕ mismatch'}</span>
+    </div>
+
+    <div class="g2" style="padding:0 18px 16px;gap:20px;">
+      <div class="sum-box">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#58A6FF;margin-bottom:8px;">ASSETS — what the business owns</div>
+        ${bsRow('MoMo / Capital',d.momoBal,{color:'var(--purple)'})}
+        ${bsRow('Cash',d.cashBal,{color:'var(--green)'})}
+        ${bsRow('Fix MoMo',d.fixBal,{color:'var(--cyan)'})}
+        ${bsRow('Credit/DPO Receivable',d.receivables,{color:'#58A6FF',sub:'amount owed to us'})}
+        ${bsRow('Stock on Hand',d.stockOnHand,{color:'var(--gold)',sub:'unsold inventory value'})}
+        ${bsRow('TOTAL ASSETS',d.totalAssets,{color:'#58A6FF',bold:true,border:true})}
+      </div>
+      <div class="sum-box">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px;">LIABILITIES — what the business owes</div>
+        ${bsRow('Credit/DPO Payable',d.payables,{color:'var(--red)',sub:'amount we owe'})}
+        ${bsRow('TOTAL LIABILITIES',d.totalLiabilities,{color:'var(--red)',bold:true,border:true})}
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:14px 0 8px;">EQUITY — what's left for the owner</div>
+        ${bsRow('Starting Capital',d.startingCapital,{color:'var(--t2)',sub:'capital first put into the business'})}
+        ${bsRow('+ Retained Earnings',d.retainedEarnings,{color:d.retainedEarnings>=0?'var(--green)':'var(--red)',sub:'profit kept in the business since'})}
+        ${bsRow("= OWNER'S EQUITY",d.ownersEquity,{color:'var(--green)',bold:true,border:true})}
+      </div>
+    </div>
+
+    <div style="background:var(--s2);border-top:1px solid var(--line2);padding:14px 18px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">PERFORMANCE</div>
+      <div class="g4g">
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:6px;">Profitability</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Profit Margin</span><span style="font-weight:700;color:${d.margin>=10?'var(--green)':'var(--gold)'};">${d.margin.toFixed(1)}%</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Return on Assets</span><span style="font-weight:700;color:${d.roa>=0?'var(--green)':'var(--red)'};">${d.roa.toFixed(2)}%</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:6px;">Liquidity</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Liquid Assets</span><span style="font-family:var(--fm);font-weight:600;">${fmt(d.liquidAssets)}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Current Ratio</span><span style="font-weight:700;color:${ratioColor};font-size:${d.currentRatio!==null&&d.currentRatio<=100?'13px':'10.5px'};">${ratioDisplay}</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:6px;">Activity (cumulative)</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Money IN</span><span class="num-in">${fmt(d.totalIn)}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Money OUT+Exp</span><span class="num-out">${fmt(d.totalOut)}</span></div>
+        </div>
+        <div class="sum-box"><div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:6px;">Records</div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Transactions</span><span style="font-family:var(--fm);">${d.txCount}</span></div>
+          <div class="sum-row"><span style="font-size:11px;color:var(--t2);">Expenses · Stock</span><span style="font-family:var(--fm);">${d.expCount} · ${d.stCount}</span></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:10px 14px;background:${d.netProfit>=0?'rgba(63,185,80,.07)':'rgba(248,81,73,.07)'};border:1px solid ${d.netProfit>=0?'var(--gline)':'var(--rline)'};border-radius:var(--r8);font-size:11.5px;color:var(--t2);">
+        ${d.netProfit>=0?'✓ The business is profitable cumulatively and equity has grown above starting capital.':'⚠ Cumulative results show a net loss — review expenses and outflows.'}
+        ${d.currentRatio!==null&&d.currentRatio<1?' Liabilities currently exceed liquid assets — watch cash flow closely.':''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function printBalanceSheet(){
+  const y=+$('bs-year').value,m=+$('bs-month').value;
+  const d=balanceSheetData(y,m);
+  const css=`body{font-family:Arial,sans-serif;font-size:11px;color:#111;margin:15px;}h1{font-size:18px;color:#0B82E6;font-weight:900;margin:0;}h2{font-size:11px;font-weight:700;color:#0552A0;margin:12px 0 4px;border-bottom:2px solid #3B9FF0;padding-bottom:2px;}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:10px;}th{background:#EFF6FF;color:#1e3a8a;font-weight:700;padding:4px 6px;border:1px solid #BFDBFE;text-align:left;}td{padding:4px 6px;border:1px solid #DBEAFE;}.tr{text-align:right;}.tot td{background:#EFF6FF;font-weight:800;}.section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}.closing{background:#1e3a8a;color:#fff;padding:12px;border-radius:6px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;}.bal{font-size:18px;font-weight:900;}`;
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Balance Sheet — ${MONTHS[m]} ${y}</title><style>${css}</style></head><body>
+    <h1>MURUKALI MARKET</h1><p style="color:#555;margin:2px 0 10px;">BALANCE SHEET — AS OF END OF ${MONTHS[m].toUpperCase()} ${y} · Generated: ${new Date().toLocaleDateString()}</p>
+    <div class="section">
+      <div><h2>ASSETS</h2><table><tbody>
+        <tr><td>MoMo / Capital</td><td class="tr">${fmt(d.momoBal)}</td></tr>
+        <tr><td>Cash</td><td class="tr">${fmt(d.cashBal)}</td></tr>
+        <tr><td>Fix MoMo</td><td class="tr">${fmt(d.fixBal)}</td></tr>
+        <tr><td>Credit/DPO Receivable</td><td class="tr">${fmt(d.receivables)}</td></tr>
+        <tr><td>Stock on Hand</td><td class="tr">${fmt(d.stockOnHand)}</td></tr>
+        <tr class="tot"><td>TOTAL ASSETS</td><td class="tr">${fmt(d.totalAssets)}</td></tr></tbody></table></div>
+      <div><h2>LIABILITIES &amp; EQUITY</h2><table><tbody>
+        <tr><td>Credit/DPO Payable</td><td class="tr">${fmt(d.payables)}</td></tr>
+        <tr class="tot"><td>TOTAL LIABILITIES</td><td class="tr">${fmt(d.totalLiabilities)}</td></tr>
+        <tr><td>Starting Capital</td><td class="tr">${fmt(d.startingCapital)}</td></tr>
+        <tr><td>Retained Earnings</td><td class="tr">${fmt(d.retainedEarnings)}</td></tr>
+        <tr class="tot"><td>OWNER'S EQUITY</td><td class="tr">${fmt(d.ownersEquity)}</td></tr></tbody></table></div>
+    </div>
+    <div class="closing"><div>NET PROFIT (CUMULATIVE)</div><div class="bal">${fmt(d.netProfit)} RWF</div></div>
+    <h2>PERFORMANCE</h2><table><thead><tr><th>Metric</th><th class="tr">Value</th></tr></thead><tbody>
+      <tr><td>Profit Margin</td><td class="tr">${d.margin.toFixed(1)}%</td></tr>
+      <tr><td>Return on Assets</td><td class="tr">${d.roa.toFixed(1)}%</td></tr>
+      <tr><td>Current Ratio</td><td class="tr">${d.currentRatio===null?'N/A':d.currentRatio.toFixed(2)}</td></tr>
+    </tbody></table>
+  </body></html>`);
+  win.document.close();setTimeout(()=>win.print(),400);
+}
+
+async function exportBalanceSheetPDF(){
+  const{jsPDF}=window.jspdf;
+  const y=+$('bs-year').value,m=+$('bs-month').value;
+  const d=balanceSheetData(y,m);
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  doc.setFillColor(6,10,16);doc.rect(0,0,210,297,'F');
+  doc.setTextColor(59,159,240);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('MURUKALI MARKET',14,16);
+  doc.setFontSize(9);doc.setTextColor(139,148,158);doc.text(`BALANCE SHEET — AS OF END OF ${MONTHS[m].toUpperCase()} ${y}  |  Generated: ${new Date().toLocaleDateString()}`,14,23);
+  let y2=30;
+  doc.autoTable({startY:y2,head:[['ASSETS','Amount (RWF)']],body:[['MoMo / Capital',fmt(d.momoBal)],['Cash',fmt(d.cashBal)],['Fix MoMo',fmt(d.fixBal)],['Credit/DPO Receivable',fmt(d.receivables)],['Stock on Hand',fmt(d.stockOnHand)],['TOTAL ASSETS',fmt(d.totalAssets)]],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[59,159,240],fontStyle:'bold'},margin:{left:14,right:110}});
+  doc.autoTable({startY:y2,head:[['LIABILITIES & EQUITY','Amount (RWF)']],body:[['Credit/DPO Payable',fmt(d.payables)],['TOTAL LIABILITIES',fmt(d.totalLiabilities)],['Starting Capital',fmt(d.startingCapital)],['Retained Earnings',fmt(d.retainedEarnings)],["OWNER'S EQUITY",fmt(d.ownersEquity)]],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[248,81,73],fontStyle:'bold'},margin:{left:110,right:14}});
+  const bY=doc.lastAutoTable.finalY+8;
+  doc.setFillColor(22,27,34);doc.rect(14,bY,182,16,'F');
+  doc.setTextColor(88,166,255);doc.setFontSize(10);doc.text('NET PROFIT (CUMULATIVE)',18,bY+6);
+  doc.setTextColor(d.netProfit>=0?63:248,d.netProfit>=0?185:81,d.netProfit>=0?80:73);doc.setFontSize(13);doc.text(`${fmt(d.netProfit)} RWF`,18,bY+13);
+  doc.autoTable({startY:bY+20,head:[['Metric','Value']],body:[['Profit Margin',`${d.margin.toFixed(1)}%`],['Return on Assets',`${d.roa.toFixed(1)}%`],['Current Ratio',d.currentRatio===null?'N/A':d.currentRatio.toFixed(2)],['Liquid Assets',`${fmt(d.liquidAssets)} RWF`]],styles:{fillColor:[13,17,23],textColor:[139,148,158],fontSize:8},headStyles:{fillColor:[22,27,34],textColor:[59,159,240],fontStyle:'bold'},margin:{left:14,right:14}});
+  doc.text('Designed by Isiking_12',14,290);
+  doc.save(`murukali_balance_sheet_${MONTHS[m]}_${y}.pdf`);toast('Balance Sheet PDF exported ✓');
+}
+</script>
+</body>
+</html>
